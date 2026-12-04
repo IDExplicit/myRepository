@@ -1,0 +1,36 @@
+{
+  "nickname": "小明",
+  "age": 28,
+  "sex": "male",
+  "goal": "增肌",
+  "experience_level": "中级（规律训练 1.5 年）",
+  "training_days_per_week": 4,
+  "session_length_min": 75,
+  "available_equipment": ["商业健身房：杠铃", "哑铃", "绳索", "固定器械"],
+  "injuries": [
+    {
+      "area": "右肩",
+      "description": "肩峰撞击综合征",
+      "status": "history",
+      "medical_advice": "避免大重量过顶推举"
+    }
+  ],
+  "pain_notes": [
+    {"area": "右肩前侧", "when": "卧推底部", "severity": 2}
+  ],
+  "body_metrics": {"height_cm": 175, "weight_kg": 70, "body_fat_pct": 18, "measured_on": "2026-11-20"},
+  "recent_4_week_volume": [
+    {"muscle": "胸", "sessions": 4, "hard_sets": 12},
+    {"muscle": "背", "sessions": 4, "hard_sets": 14},
+    {"muscle": "肩", "sessions": 4, "hard_sets": 8},
+    {"muscle": "腿", "sessions": 2, "hard_sets": 10},
+    {"muscle": "手臂", "sessions": 2, "hard_sets": 6}
+  ],
+  "recent_sessions": [
+    {"date": "2026-12-01", "name": "上肢推", "rpe": 7, "note": "卧推 60kg 5x5"},
+    {"date": "2026-11-29", "name": "下肢", "rpe": 8, "note": "膝盖有点紧"}
+  ],
+  "current_plan": "上/下分化 第 3 周",
+  "preferences": ["不吃乳清蛋白", "晚上训练"],
+  "notes": null
+}

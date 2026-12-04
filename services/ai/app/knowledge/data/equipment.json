@@ -1,0 +1,1069 @@
+{
+  "version": 1,
+  "note": "器械库。exercise_ids 关联动作库。common_errors 同时给出矫正方法和短期/长期风险。avoid_if 的关键词会与用户档案匹配。",
+  "equipment": [
+    {
+      "id": "flat_bench_press_station",
+      "name": "杠铃平板卧推架",
+      "aliases": ["卧推架", "平板卧推架", "杠铃卧推架", "卧推凳", "卧推台"],
+      "category": "自由重量",
+      "target_muscles": ["胸", "肱三头肌", "三角肌前束"],
+      "exercise_ids": ["barbell_bench_press"],
+      "setup": [
+        "凳面与杠铃杆左右居中，调整位置让杠铃大致在眼睛正上方",
+        "如有安全保护销，调到略高于胸部的高度",
+        "握距略宽于肩，采用全握（拇指环绕杠铃）"
+      ],
+      "steps": [
+        "肩胛骨后缩下沉，双脚踩实地面，保留自然拱腰",
+        "取杠后先把杠铃移到肩部正上方，稳定后再屈肘下放",
+        "下放到胸中下部附近轻触或接近，肘部与躯干约 45–70°",
+        "双脚踩实推起，顶点不完全锁死肘关节"
+      ],
+      "breathing": "下放时吸气，推起时呼气。大重量可短暂屏气，但不要长时间憋气",
+      "common_errors": [
+        {"error": "肘部完全外展成 90°，与杠铃平行", "fix": "肘部收向身体侧前方，约 45–70°", "short_term_risk": "肩前侧挤压不适", "long_term_risk": "肩峰撞击、肩袖劳损"},
+        {"error": "臀部离凳、大幅拱腰借力", "fix": "臀部贴凳，只保留自然腰拱", "short_term_risk": "腰部紧张", "long_term_risk": "下背痛"},
+        {"error": "杠铃在胸口反弹", "fix": "轻触并控制，不借反弹", "short_term_risk": "肋部挫伤", "long_term_risk": "肋软骨损伤"},
+        {"error": "半握，拇指不环绕杠铃", "fix": "改用全握", "short_term_risk": "杠铃脱手砸落", "long_term_risk": "—"},
+        {"error": "手腕过度后伸", "fix": "杠铃压在掌根，手腕与前臂成一条直线", "short_term_risk": "腕部不适", "long_term_risk": "腕部劳损"}
+      ],
+      "avoid_if": ["肩峰撞击", "肩袖", "肩关节不稳", "腕部损伤"],
+      "alternatives": [
+        {"name": "坐姿推胸器", "reason": "轨迹固定，对肩更友好"},
+        {"name": "哑铃卧推", "reason": "可以自行限制行程，肩的活动更自然"}
+      ],
+      "variations": {"easier": "空杆或轻重量，缩短行程", "harder": "增加重量，或做胸口停 1–2 秒的暂停卧推"},
+      "notes": "大重量务必请人保护或使用安全销。"
+    },
+    {
+      "id": "lat_pulldown_machine",
+      "name": "高位下拉机",
+      "aliases": ["高位下拉", "高位下拉器", "坐姿下拉机", "下拉机", "高拉背肌训练器", "高拉训练器"],
+      "category": "绳索/固定器械",
+      "target_muscles": ["背", "肱二头肌"],
+      "exercise_ids": ["lat_pulldown"],
+      "setup": [
+        "调整座椅高度，让大腿被挡板固定住",
+        "选择横杆（宽握杆或对握杆），握距略宽于肩",
+        "坐稳后先把大腿压在挡板下"
+      ],
+      "steps": [
+        "挺胸、躯干略微后倾约 10–20°，核心收紧",
+        "先把肩胛骨下沉，再屈肘把横杆拉向锁骨上方",
+        "感受背部发力，而不是用手臂硬拉",
+        "控制还原，让手臂伸直但肩膀不要完全放松上耸"
+      ],
+      "breathing": "下拉时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "身体大幅后仰借力", "fix": "躯干保持稳定，只用背发力", "short_term_risk": "腰部不适", "long_term_risk": "下背劳损"},
+        {"error": "拉到颈后", "fix": "拉到锁骨上方即可", "short_term_risk": "肩部挤压不适", "long_term_risk": "肩峰撞击、肩袖劳损"},
+        {"error": "手腕过度屈曲", "fix": "手腕中立，用握力而不是手腕勾住横杆", "short_term_risk": "腕部不适", "long_term_risk": "腕部劳损"},
+        {"error": "还原时重量片完全落下、肩膀上耸", "fix": "控制还原，肩膀保持下沉", "short_term_risk": "肩关节牵拉", "long_term_risk": "肩关节不稳"}
+      ],
+      "avoid_if": ["肩峰撞击", "肩袖", "肩关节不稳"],
+      "alternatives": [
+        {"name": "坐姿划船机", "reason": "肩的位置更低，推拉轨迹更平"}
+      ],
+      "variations": {"easier": "减轻重量，使用对握把手", "harder": "增加重量，或做单臂下拉"},
+      "notes": ""
+    },
+    {
+      "id": "smith_machine",
+      "name": "史密斯机",
+      "aliases": ["史密斯", "史密斯架", "史密斯机"],
+      "category": "自由重量/辅助",
+      "target_muscles": ["全身"],
+      "exercise_ids": ["smith_machine_bench_press", "smith_machine_squat"],
+      "setup": [
+        "确认导轨上的限位卡扣设置在合适高度",
+        "调整凳子或身体位置，让杠铃的固定轨迹穿过动作路径"
+      ],
+      "steps": [
+        "先空杆试做一次完整动作，确认轨迹不妨碍关节",
+        "按具体动作（卧推、深蹲、肩推等）的要求完成",
+        "结束时转动手腕把杠铃挂回卡扣"
+      ],
+      "breathing": "按具体动作的要求",
+      "common_errors": [
+        {"error": "忽略固定轨迹，身体位置与轨迹不一致", "fix": "先空杆试做，调整站位或凳位", "short_term_risk": "关节别扭、发力不顺", "long_term_risk": "肩、膝慢性劳损"},
+        {"error": "限位卡扣设置过高或过低", "fix": "卡扣设在最低点略下方", "short_term_risk": "动作不到位或被卡住", "long_term_risk": "—"},
+        {"error": "依赖固定轨迹而忽略核心稳定", "fix": "仍要收紧核心、控制速度", "short_term_risk": "腰部代偿", "long_term_risk": "下背不适"}
+      ],
+      "avoid_if": [],
+      "alternatives": [
+        {"name": "杠铃 + 卧推架", "reason": "轨迹自由，更考验稳定能力"},
+        {"name": "对应固定器械", "reason": "想要更安全时可以用固定器械"}
+      ],
+      "variations": {"easier": "减轻重量", "harder": "增加重量或放慢离心"},
+      "notes": "史密斯机可以完成多种动作，具体风险取决于所做的动作。"
+    },
+    {
+      "id": "squat_rack",
+      "name": "深蹲架",
+      "aliases": ["力量架", "power rack", "半架", "半深蹲架", "深蹲框", "杠铃深蹲架", "squat rack"],
+      "category": "自由重量/辅助",
+      "target_muscles": ["全身"],
+      "exercise_ids": ["barbell_back_squat", "front_squat", "overhead_press", "barbell_bench_press"],
+      "setup": [
+        "把挂钩调到略低于肩的高度，取杠、回杠时不用踮脚",
+        "如需保护，把安全杠或保护销调到略低于最低点的位置，先空杆试一次确认",
+        "确认杠铃两端的卡扣已经锁紧，架子周围没有哑铃等杂物"
+      ],
+      "steps": [
+        "钻到杠下，把杠放在斜方肌上部（高杠位）或三角肌后束（低杠位），双手对称握杠",
+        "肘部向后下收、挺胸，双腿同时发力把杠顶起，小步后退两三步站定",
+        "屈髋屈膝下蹲到可控的深度，躯干保持中立，脚跟踩实",
+        "站起后小步前进，把杠落回挂钩；确认挂钩到位再松手"
+      ],
+      "breathing": "下蹲前吸气并收紧核心，站起过最费力的阶段后呼气；大重量可短暂屏气，不要长时间憋气",
+      "common_errors": [
+        {"error": "挂钩过高，回杠时需要踮脚或把杠往脖子上蹭", "fix": "把挂钩降到略低于肩，回杠时身体竖直即可落杠", "short_term_risk": "肩颈被杠铃压得不适", "long_term_risk": "肩颈和手腕容易劳损"},
+        {"error": "后退太多、离架太远，回杠时找不到挂钩", "fix": "后退两三小步就停下，记住自己的站位", "short_term_risk": "回杠时杠铃可能失衡", "long_term_risk": "—"},
+        {"error": "既不安安全杠也不请人保护就上大重量", "fix": "设好安全杠或请人保护，力竭时把杠放到安全杠上", "short_term_risk": "力竭时可能被杠压住", "long_term_risk": "—"},
+        {"error": "膝盖内扣、脚跟离地", "fix": "膝盖对准脚尖方向，脚跟踩实；必要时减轻重量或调整站距", "short_term_risk": "膝、踝压力明显增大", "long_term_risk": "膝、踝容易出现慢性不适"}
+      ],
+      "avoid_if": ["腰突", "椎间盘", "下背痛", "膝痛", "髌腱炎", "髌骨软化"],
+      "alternatives": [
+        {"name": "史密斯机", "reason": "轨迹固定，不需要自己稳定杠铃，回杠更简单"},
+        {"name": "腿举机", "reason": "腰背承受的负荷更小，适合下背不适时"}
+      ],
+      "variations": {"easier": "空杆或轻重量，先蹲到凳子上（箱式深蹲）", "harder": "增加重量，或做底部停 2 秒的暂停深蹲"},
+      "notes": "架子只用于承托杠铃和保护，不要攀爬或在横梁上悬挂（除非该型号明确支持）。"
+    },
+    {
+      "id": "adjustable_bench",
+      "name": "可调节训练凳",
+      "aliases": ["训练凳", "可调节凳", "哑铃凳", "哑铃椅", "上斜凳", "调节凳", "凳子"],
+      "category": "自由重量/辅助",
+      "target_muscles": ["胸", "肩", "背"],
+      "exercise_ids": ["incline_dumbbell_press", "dumbbell_bench_press", "dumbbell_shoulder_press", "dumbbell_row", "dumbbell_flye", "incline_dumbbell_flye"],
+      "setup": [
+        "调好靠背角度，确认插销完全插到底，用手晃一下靠背检查是否松动",
+        "把凳子放在平整地面上，练单臂划船时把同侧的手和膝盖稳稳撑在凳面上",
+        "把哑铃放在随手可取、又不会绊脚的位置"
+      ],
+      "steps": [
+        "坐稳后双脚踩实地面，臀部和上背贴住靠垫",
+        "先用轻重量试做一组，确认靠背和座垫在动作中不会晃动",
+        "全程保持臀部贴凳，不要只坐凳子的一角",
+        "换动作或换角度前，先把哑铃放回地面或哑铃架"
+      ],
+      "breathing": "发力时呼气，还原时吸气，不要憋气",
+      "common_errors": [
+        {"error": "插销没插到底，靠背在动作中松动", "fix": "调完角度后拉一下靠背确认", "short_term_risk": "动作中断、哑铃可能失衡", "long_term_risk": "—"},
+        {"error": "上斜角度接近 90°，做成了推肩", "fix": "上斜卧推常用 30–45°，按训练目的调低", "short_term_risk": "肩前侧受力过多", "long_term_risk": "肩前侧容易疲劳"},
+        {"error": "做单臂划船时躯干大幅扭转借力", "fix": "上背与地面基本平行，只动手臂", "short_term_risk": "腰部容易紧张", "long_term_risk": "腰部容易酸痛"},
+        {"error": "做完把哑铃随手丢在地上", "fix": "有控制地放下", "short_term_risk": "有砸到脚背的风险", "long_term_risk": "—"}
+      ],
+      "avoid_if": [],
+      "alternatives": [
+        {"name": "杠铃平板卧推架", "reason": "想用杠铃做更大重量的推举时"},
+        {"name": "坐姿推胸器", "reason": "不需要自己调角度和稳定哑铃"}
+      ],
+      "variations": {"easier": "把靠背立高一些、减轻重量", "harder": "换成更平的角度，或改做哑铃飞鸟"},
+      "notes": "靠背的可调角度因品牌而异，常见的档位是 0°、15°、30°、45°、60°、90°。"
+    },
+    {
+      "id": "dumbbell_rack",
+      "name": "哑铃架",
+      "aliases": ["哑铃", "哑铃区", "哑铃组", "固定哑铃", "dumbbell rack"],
+      "category": "自由重量",
+      "target_muscles": ["全身"],
+      "exercise_ids": ["dumbbell_bench_press", "dumbbell_curl", "dumbbell_shoulder_press", "lateral_raise", "dumbbell_row", "hammer_curl"],
+      "setup": [
+        "选择能按标准完成全部次数的重量：最后 1–2 次有明显难度但动作不变形",
+        "成对取用，确认两只哑铃的重量相同",
+        "从架上取放时身体靠近架子，屈膝用腿部发力，不要弯腰猛提"
+      ],
+      "steps": [
+        "做坐姿推举时先把哑铃放到大腿上，再用膝盖把哑铃顶到起始位置",
+        "握紧把手，手腕中立，不要让哑铃在手里晃动",
+        "按目标动作完成规定次数，有控制地放下",
+        "做完把哑铃放回原位，不要从高处直接丢下"
+      ],
+      "breathing": "发力时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "重量选得过大，靠甩动身体完成动作", "fix": "减轻重量，让目标肌肉完成全程", "short_term_risk": "腰部、肩部代偿", "long_term_risk": "训练效果打折，关节容易劳损"},
+        {"error": "放下时让哑铃自由坠落", "fix": "有控制地放下", "short_term_risk": "有砸到脚或手指的风险", "long_term_risk": "—"},
+        {"error": "手腕向后折或向前塌着握", "fix": "手腕与前臂成一条直线", "short_term_risk": "手腕不适", "long_term_risk": "腕部容易劳损"},
+        {"error": "从架子上弯腰提起重哑铃", "fix": "屈髋屈膝、背部中立再提", "short_term_risk": "腰部容易紧张", "long_term_risk": "下背容易劳损"}
+      ],
+      "avoid_if": ["腕部损伤", "腕痛", "腰突", "下背痛"],
+      "alternatives": [
+        {"name": "绳索训练器", "reason": "全程阻力稳定，调重量更快"},
+        {"name": "坐姿推胸器", "reason": "轨迹固定，适合刚入门或肩部不稳定时"}
+      ],
+      "variations": {"easier": "减轻重量，或选有靠背的坐姿动作", "harder": "增加重量，或放慢下放速度"},
+      "notes": "哑铃重量以架上的标注为准，有的健身房用磅（lb）标注，记录时注意单位。"
+    },
+    {
+      "id": "olympic_barbell",
+      "name": "奥林匹克杠铃",
+      "aliases": ["杠铃", "奥杆", "奥杠", "长杠", "标准杠铃", "空杆", "杠铃杆", "barbell"],
+      "category": "自由重量",
+      "target_muscles": ["全身"],
+      "exercise_ids": ["barbell_bench_press", "barbell_back_squat", "deadlift", "overhead_press", "barbell_row", "barbell_curl"],
+      "setup": [
+        "确认杠铃两侧的杠铃片重量相同，并用卡扣锁紧",
+        "标准奥杆空杆约 20 kg；部分健身房是 15 kg 的短杆或更轻的训练杆，记录重量时按实际杆重计算",
+        "握杠前擦干手掌和杆身，需要时使用防滑粉"
+      ],
+      "steps": [
+        "采用全握（拇指环绕杠铃），握距左右对称",
+        "起杠前先挺胸、收紧核心，再发力把杠铃拉起或顶起",
+        "全程控制轨迹，不要让杠铃在手里前后滚动",
+        "做完把杠铃放回架子或平稳放到地面，不要直接松手"
+      ],
+      "breathing": "发力时呼气，还原时吸气；大重量可在最费力的阶段短暂屏气",
+      "common_errors": [
+        {"error": "半握（拇指和四指在同侧），杠铃可能从手中滑出", "fix": "改用全握，拇指环绕杠铃", "short_term_risk": "杠铃有脱手砸落的风险", "long_term_risk": "—"},
+        {"error": "两侧杠铃片重量不一致", "fix": "加片后两边核对一遍", "short_term_risk": "杠铃明显倾斜", "long_term_risk": "两侧受力不均，容易劳损"},
+        {"error": "不用卡扣，杠片在动作中滑动", "fix": "两端上卡扣", "short_term_risk": "重量偏移、动作变形", "long_term_risk": "—"},
+        {"error": "手腕过度后伸，杠铃压在手指根部", "fix": "杠铃压在掌根，手腕中立", "short_term_risk": "手腕不适", "long_term_risk": "腕部容易劳损"}
+      ],
+      "avoid_if": ["腕部损伤", "腕痛", "腰突", "下背痛"],
+      "alternatives": [
+        {"name": "哑铃架", "reason": "两侧独立发力，轨迹更自由，重量更轻"},
+        {"name": "史密斯机", "reason": "固定轨道，做不了时可以直接转腕挂钩"}
+      ],
+      "variations": {"easier": "只用空杆或换轻杆，先把动作做标准", "harder": "逐次增加小重量的杠铃片"},
+      "notes": "硬拉类动作尽量在举重台或缓冲垫上完成，杠身直接砸地容易损伤轴承。"
+    },
+    {
+      "id": "kettlebell",
+      "name": "壶铃",
+      "aliases": ["壶铃区", "壶铃架", "kettlebell"],
+      "category": "自由重量",
+      "target_muscles": ["全身", "臀", "核心"],
+      "exercise_ids": ["kettlebell_swing", "goblet_squat", "farmer_carry"],
+      "setup": [
+        "选择能保持动作标准的重量：摆荡常用 12–24 kg，视个人情况由轻到重",
+        "检查把手光滑无裂纹，宽度能舒适地容纳双手",
+        "周围留出一臂以上的空间，地面平整干燥"
+      ],
+      "steps": [
+        "双手握住把手两侧，手腕保持中立",
+        "摆荡：屈髋把壶铃甩到两腿之间，再靠臀部快速发力把壶铃荡到胸前高度，手臂只是跟着走",
+        "高脚杯深蹲：把壶铃抱在胸前、双肘收紧，屈髋屈膝下蹲后站起",
+        "结束时把壶铃平稳放回地面，不要扔"
+      ],
+      "breathing": "荡起时呼气，甩到身后时吸气",
+      "common_errors": [
+        {"error": "摆荡时靠手臂把壶铃举高，而不是用髋部发力", "fix": "髋部快速发力，壶铃荡到胸前高度即可", "short_term_risk": "肩部过早疲劳", "long_term_risk": "腰部容易代偿、劳损"},
+        {"error": "壶铃在地上时直接弯腰去提", "fix": "屈髋屈膝、背部中立再提", "short_term_risk": "腰部容易紧张", "long_term_risk": "下背容易劳损"},
+        {"error": "下蹲时膝盖内扣", "fix": "膝盖对准脚尖方向", "short_term_risk": "膝部压力增大", "long_term_risk": "膝部容易出现不适"},
+        {"error": "摆荡时过度下蹲、大腿蹲到超过平行", "fix": "以髋铰链为主，膝盖只微屈", "short_term_risk": "大腿过早疲劳", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["腰突", "椎间盘", "下背痛", "肩关节不稳"],
+      "alternatives": [
+        {"name": "哑铃架", "reason": "重量选择更多，更容易做单侧训练"}
+      ],
+      "variations": {"easier": "减轻重量，先做徒手的髋铰链练习", "harder": "增加重量，或做单臂摆荡"},
+      "notes": ""
+    },
+    {
+      "id": "cable_crossover_station",
+      "name": "龙门架",
+      "aliases": ["绳索训练器", "绳索机", "滑轮机", "拉索机", "多功能训练器", "大飞鸟机", "cable machine", "crossover", "绳索"],
+      "category": "绳索/固定器械",
+      "target_muscles": ["胸", "背", "肩", "肱二头肌", "肱三头肌"],
+      "exercise_ids": ["cable_crossover", "lateral_raise", "face_pull", "cable_curl", "straight_arm_pulldown", "triceps_pushdown"],
+      "setup": [
+        "把滑轮调到需要的高度：夹胸常在肩部或略高，三头下压在最上方，弯举在最下方",
+        "装上合适的把手（对握 D 把、直杆、绳把），把配重销完全插入",
+        "站到滑轮正前方约一步的位置，让绳索在起始位置就已经绷紧"
+      ],
+      "steps": [
+        "一脚在前站稳，膝盖微屈，核心收紧，身体不要前后大幅摆动",
+        "先用轻重量试一次，确认把手和绳索方向顺畅",
+        "缓慢完成全程，还原时不要让配重片猛地撞在一起",
+        "换把手或换高度前，先确认旁边没有人在用同一侧滑轮"
+      ],
+      "breathing": "发力时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "身体大幅前后摆动借力", "fix": "减轻重量，躯干保持稳定", "short_term_risk": "腰部代偿、容易紧张", "long_term_risk": "下背容易劳损"},
+        {"error": "还原时让重量片哗啦落下", "fix": "控制还原速度，保持绳索张力", "short_term_risk": "肩部可能被突然牵拉", "long_term_risk": "关节容易受冲击"},
+        {"error": "配重销只插了一半，或同时插了两个孔", "fix": "把销子完全插进一个孔位", "short_term_risk": "重量不对或插销弹出", "long_term_risk": "—"},
+        {"error": "手腕跟着把手弯折", "fix": "手腕中立，前臂和手成一条直线", "short_term_risk": "手腕不适", "long_term_risk": "腕部容易劳损"}
+      ],
+      "avoid_if": ["肩峰撞击", "肩袖", "肩关节不稳", "腰突", "下背痛"],
+      "alternatives": [
+        {"name": "高位下拉机", "reason": "肩部负荷更小，可以继续练背"},
+        {"name": "哑铃架", "reason": "动作更自由，便于选择不引起不适的角度"}
+      ],
+      "variations": {"easier": "减轻配重、缩短行程", "harder": "增加配重，或做单臂训练"},
+      "notes": "龙门架两侧可以同时供两人使用，换把手和高度前先互相确认。"
+    },
+    {
+      "id": "seated_cable_row_station",
+      "name": "坐姿绳索划船机",
+      "aliases": ["坐姿划船器", "绳索划船机", "低滑轮划船机", "坐姿拉力器", "绳索划船器", "cable row machine"],
+      "category": "绳索/固定器械",
+      "target_muscles": ["背", "肱二头肌"],
+      "exercise_ids": ["seated_cable_row"],
+      "setup": [
+        "坐到座垫上，双腿微屈，脚踩住脚踏板，膝盖不要完全伸直",
+        "选择把手（对握 V 把或直杆），把配重销完全插入",
+        "身体坐直，手臂前伸时绳索已经绷紧"
+      ],
+      "steps": [
+        "挺胸，肩胛先下沉，再屈肘把把手拉向腹部",
+        "拉到末端时肘部贴近身体两侧，感受背部收紧",
+        "缓慢还原到手臂接近伸直，肩膀不要向前探出",
+        "结束后让配重片缓慢落下，再松手离开"
+      ],
+      "breathing": "后拉时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "身体大幅后仰借力", "fix": "躯干基本垂直，只用背部和手臂发力", "short_term_risk": "腰部容易出现不适", "long_term_risk": "下背容易劳损"},
+        {"error": "耸肩、肩膀主动往前够把手", "fix": "肩膀保持下沉，还原到手臂接近伸直即可", "short_term_risk": "肩部可能被过度牵拉", "long_term_risk": "肩关节容易不适"},
+        {"error": "手腕上翻勾住把手", "fix": "手腕中立，用握力抓住把手", "short_term_risk": "手腕不适", "long_term_risk": "腕部容易劳损"},
+        {"error": "膝盖完全伸直、脚没有踩稳", "fix": "膝盖微屈，脚掌踩实脚踏板", "short_term_risk": "大腿后侧被过度牵拉", "long_term_risk": "腰部容易代偿"}
+      ],
+      "avoid_if": ["腰突", "下背痛", "肩关节不稳"],
+      "alternatives": [
+        {"name": "坐姿划船机", "reason": "有胸垫支撑，腰部负荷更小"},
+        {"name": "高位下拉机", "reason": "不需要保持坐姿前倾，腰部更省力"}
+      ],
+      "variations": {"easier": "减轻配重，改用对握把手", "harder": "增加配重，或做单臂划船"},
+      "notes": ""
+    },
+    {
+      "id": "machine_row_station",
+      "name": "坐姿划船机",
+      "aliases": ["器械划船机", "胸垫划船机", "胸垫支撑划船机", "固定器械划船机", "划船器械"],
+      "category": "固定器械",
+      "target_muscles": ["背", "肱二头肌"],
+      "exercise_ids": ["machine_row"],
+      "setup": [
+        "调整座椅高度，让把手和胸部大致同高",
+        "把胸垫调到手臂前伸时胸部刚好贴住、肩膀不顶的位置",
+        "插好配重销或装好杠铃片，先用轻重量试一次"
+      ],
+      "steps": [
+        "胸部贴住胸垫，双脚踩实，双手正握或对握把手",
+        "肩胛先下沉再后缩，把把手拉向身体",
+        "拉到末端停顿 1 秒，感受背部收紧",
+        "缓慢还原，不要让配重片撞在一起"
+      ],
+      "breathing": "后拉时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "身体后仰、离开胸垫借力", "fix": "胸口始终贴垫，只动手臂和肩胛", "short_term_risk": "腰部容易代偿", "long_term_risk": "训练效果打折"},
+        {"error": "把手拉得过深、肘部过度后伸", "fix": "拉到把手接近身体即可", "short_term_risk": "肩前侧可能出现挤压感", "long_term_risk": "肩关节容易不适"},
+        {"error": "耸肩", "fix": "先把肩胛下沉再拉", "short_term_risk": "颈肩容易紧张", "long_term_risk": "颈肩容易疲劳"}
+      ],
+      "avoid_if": ["肩关节不稳", "肩袖"],
+      "alternatives": [
+        {"name": "坐姿绳索划船机", "reason": "可以更换把手，行程更自由"}
+      ],
+      "variations": {"easier": "减轻重量、缩短行程", "harder": "增加重量，或做单臂划船"},
+      "notes": "有的机型是挂片式，没有配重销，直接在挂杆上加杠铃片。"
+    },
+    {
+      "id": "pec_deck_machine",
+      "name": "蝴蝶机",
+      "aliases": ["蝴蝶夹胸机", "飞鸟机", "坐姿夹胸机", "pec deck"],
+      "category": "固定器械",
+      "target_muscles": ["胸"],
+      "exercise_ids": ["pec_deck_flye"],
+      "setup": [
+        "调整座椅高度，让把手或臂垫与胸部同高",
+        "调整起始角度：手臂打开到胸部有拉伸感但不勉强",
+        "背部贴住靠垫，双脚踩实"
+      ],
+      "steps": [
+        "前臂或手肘贴住臂垫，双手轻握把手，不要用力推",
+        "用胸部发力把两臂向中间合拢，直到把手接近相碰",
+        "末端停顿 1 秒，主动挤压胸部",
+        "缓慢还原到起始位置，不要让配重片撞在一起"
+      ],
+      "breathing": "合拢时呼气，打开时吸气",
+      "common_errors": [
+        {"error": "用手臂和肩膀猛地把臂垫推拢", "fix": "想象用手肘画弧，靠胸部发力", "short_term_risk": "肩前侧受力过多", "long_term_risk": "训练效果打折，肩前侧容易疲劳"},
+        {"error": "起始角度过大，胸部过度拉伸", "fix": "把起始角度调小一点", "short_term_risk": "肩前侧可能出现牵拉感", "long_term_risk": "肩前侧容易不适"},
+        {"error": "重量过大，身体后仰离开靠垫", "fix": "减轻重量，背部贴住靠垫", "short_term_risk": "腰部容易代偿", "long_term_risk": "动作变形，效果打折"},
+        {"error": "动作过快、末端猛撞", "fix": "放慢速度，末端停顿", "short_term_risk": "胸部可能出现抽筋样不适", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["肩峰撞击", "肩袖", "肩关节不稳"],
+      "alternatives": [
+        {"name": "坐姿推胸器", "reason": "多关节动作，肩部负荷通常更小"},
+        {"name": "绳索训练器", "reason": "阻力方向可调，行程更自由"}
+      ],
+      "variations": {"easier": "减轻重量，改用更靠近身体的握位", "harder": "增加重量，或做单侧夹胸"},
+      "notes": "多数蝴蝶机把座椅转向反面、换到另一侧把手后，可以做反向飞鸟（练三角肌后束）。"
+    },
+    {
+      "id": "chest_press_machine",
+      "name": "坐姿推胸器",
+      "aliases": ["推胸机", "器械推胸", "胸部推举机", "坐姿胸推机", "chest press machine"],
+      "category": "固定器械",
+      "target_muscles": ["胸", "肱三头肌", "三角肌前束"],
+      "exercise_ids": ["machine_chest_press"],
+      "setup": [
+        "调整座椅高度，让把手与胸部中下部同高",
+        "选择正握或对握把手；对握通常对肩更友好",
+        "背部贴住靠垫，双脚踩实，把配重销完全插入"
+      ],
+      "steps": [
+        "肩胛骨后缩下沉，握住把手，手腕中立",
+        "把把手向前推出，直到手臂接近伸直，肘部不完全锁死",
+        "缓慢还原到胸部有拉伸感即可，不要让配重片撞在一起",
+        "全程保持背部贴住靠垫"
+      ],
+      "breathing": "推出时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "肘部完全锁死，把重量压在关节上", "fix": "顶端保留一点屈肘角度", "short_term_risk": "肘部可能出现不适", "long_term_risk": "肘关节容易劳损"},
+        {"error": "肩膀向前探、上背离开靠垫", "fix": "肩胛保持后缩，背部贴垫", "short_term_risk": "肩前侧可能出现挤压感", "long_term_risk": "肩前侧容易不适"},
+        {"error": "重量过大，靠身体扭动推出", "fix": "减轻重量，保持躯干稳定", "short_term_risk": "腰部容易代偿", "long_term_risk": "动作变形，效果打折"},
+        {"error": "把手位置过高，接近肩部", "fix": "把座椅调高一点，或改用对握把手", "short_term_risk": "肩部受力过多", "long_term_risk": "肩部容易疲劳"}
+      ],
+      "avoid_if": ["肩关节不稳", "腕部损伤", "腕痛"],
+      "alternatives": [
+        {"name": "哑铃架", "reason": "两侧独立发力，可以自行限制行程"},
+        {"name": "绳索训练器", "reason": "可以调低起点，减少肩部的活动范围"}
+      ],
+      "variations": {"easier": "减轻重量，改用对握把手", "harder": "增加重量，或做单臂推胸"},
+      "notes": ""
+    },
+    {
+      "id": "shoulder_press_machine",
+      "name": "坐姿肩推机",
+      "aliases": ["肩推机", "坐姿推肩器", "器械推肩", "推肩机", "坐姿肩推", "shoulder press machine"],
+      "category": "固定器械",
+      "target_muscles": ["肩", "肱三头肌"],
+      "exercise_ids": ["machine_shoulder_press"],
+      "setup": [
+        "调整座椅高度，让把手与耳朵或略低于肩的位置对齐",
+        "选择正握或对握把手；对握通常对肩更友好",
+        "背部贴住靠垫，双脚踩实"
+      ],
+      "steps": [
+        "肩胛骨下沉稳定，握住把手",
+        "把把手向上推，直到手臂接近伸直",
+        "缓慢下放到肘部接近肩高即可，不要过深",
+        "全程躯干贴住靠垫，不要靠腰部反弓借力"
+      ],
+      "breathing": "上推时呼气，下放时吸气",
+      "common_errors": [
+        {"error": "下放过深，肘部远低于肩", "fix": "下放到肘部接近肩高即可", "short_term_risk": "肩前侧可能出现挤压感", "long_term_risk": "肩部容易劳损"},
+        {"error": "腰部明显反弓、离开靠垫", "fix": "收紧核心，背部贴垫，必要时减轻重量", "short_term_risk": "腰部容易紧张", "long_term_risk": "下背容易不适"},
+        {"error": "顶端肘部完全锁死", "fix": "顶端保留一点屈肘", "short_term_risk": "肘部可能出现不适", "long_term_risk": "肘关节容易劳损"}
+      ],
+      "avoid_if": ["肩峰撞击", "肩袖", "肩关节不稳", "过顶推举"],
+      "alternatives": [
+        {"name": "绳索训练器", "reason": "可以做侧平举、面拉等不含过顶推举的动作"},
+        {"name": "坐姿推胸器", "reason": "手臂在胸前发力，不需要举过头顶"}
+      ],
+      "variations": {"easier": "减轻重量，缩短下放深度", "harder": "增加重量，或放慢下放速度"},
+      "notes": "肩部有疼痛或有肩峰撞击、肩袖问题的人，过顶推举可能引起不适；可以先换成不含过顶的动作，必要时请专业人士评估。"
+    },
+    {
+      "id": "leg_press_machine",
+      "name": "腿举机",
+      "aliases": ["倒蹬机", "45度倒蹬机", "斜蹬机", "腿部推举机", "倒蹬", "leg press"],
+      "category": "固定器械",
+      "target_muscles": ["股四头肌", "臀", "腘绳肌"],
+      "exercise_ids": ["leg_press"],
+      "setup": [
+        "坐进座椅，臀部和下背贴住靠垫，不要让臀部离开凳面",
+        "双脚与肩同宽或略宽，放在踏板中上部",
+        "解开安全挡杆之前，先用双脚把踏板顶稳"
+      ],
+      "steps": [
+        "双脚踩实踏板，膝盖方向对准脚尖",
+        "缓慢下放，直到膝盖约 90° 或臀部快要离开靠垫之前",
+        "整个脚掌发力蹬起，顶端膝盖不完全锁死",
+        "做完把安全挡杆挂回原位，再松开双脚"
+      ],
+      "breathing": "下放时吸气，蹬起时呼气",
+      "common_errors": [
+        {"error": "下放过深，臀部离垫、腰部反弓", "fix": "减小下放幅度，臀部贴垫", "short_term_risk": "腰部容易出现不适", "long_term_risk": "下背容易劳损"},
+        {"error": "蹬起时膝盖完全锁死", "fix": "顶端保留一点屈膝", "short_term_risk": "膝部压力增大", "long_term_risk": "膝关节容易不适"},
+        {"error": "膝盖内扣", "fix": "膝盖对准脚尖方向，必要时减轻重量", "short_term_risk": "膝内侧受力过大", "long_term_risk": "膝部容易劳损"},
+        {"error": "双脚放得太低，只有大腿前侧在发力", "fix": "把脚放到踏板中上部，让髋和膝一起发力", "short_term_risk": "膝盖受力过多", "long_term_risk": "膝部容易出现不适"}
+      ],
+      "avoid_if": ["髌腱炎", "髌骨软化", "膝痛", "腰突", "下背痛"],
+      "alternatives": [
+        {"name": "臀推机", "reason": "以髋部发力为主，膝盖负荷更小"},
+        {"name": "腿弯举机", "reason": "不压迫膝关节，腰背也很省力"}
+      ],
+      "variations": {"easier": "减轻重量、缩短行程", "harder": "增加重量，或做单腿腿举"},
+      "notes": "有的健身房是倒蹬/哈克一体机，使用前先确认踏板和安全挡杆处在哪种模式。"
+    },
+    {
+      "id": "leg_extension_machine",
+      "name": "腿屈伸机",
+      "aliases": ["伸腿机", "坐姿腿屈伸机", "大腿前侧训练机", "leg extension machine"],
+      "category": "固定器械",
+      "target_muscles": ["股四头肌"],
+      "exercise_ids": ["leg_extension"],
+      "setup": [
+        "调整座椅，让膝关节的轴心与器械的转轴对齐",
+        "把腿垫调到脚踝上方、小腿下端的位置",
+        "背部贴住靠垫，双手握住两侧把手"
+      ],
+      "steps": [
+        "股四头肌发力，把小腿抬到接近伸直",
+        "顶端停顿 1 秒，挤压大腿前侧",
+        "缓慢还原，不要让配重片撞在一起",
+        "全程臀部不离座"
+      ],
+      "breathing": "伸腿时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "猛地把腿甩起，顶端完全锁死", "fix": "放慢速度，顶端不完全锁死", "short_term_risk": "膝部压力增大", "long_term_risk": "膝关节容易不适"},
+        {"error": "臀部离座借力", "fix": "臀部贴座，必要时减轻重量", "short_term_risk": "腰部容易代偿", "long_term_risk": "动作变形"},
+        {"error": "重量过大，只在省力的半程活动", "fix": "减轻重量做全程", "short_term_risk": "训练效果打折", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["髌腱炎", "髌骨软化", "膝痛"],
+      "alternatives": [
+        {"name": "臀推机", "reason": "以髋部发力为主，膝盖负荷更小"},
+        {"name": "腿弯举机", "reason": "不压迫膝关节，腰背也很省力"}
+      ],
+      "variations": {"easier": "减轻重量，只做无痛的活动范围", "harder": "增加重量，或做单腿"},
+      "notes": "膝关节有疼痛或有髌腱、髌骨问题时，伸膝末端可能引起不适；可以减轻重量、缩小活动范围，或换成闭链动作。"
+    },
+    {
+      "id": "leg_curl_machine",
+      "name": "腿弯举机",
+      "aliases": ["俯卧腿弯举机", "坐姿腿弯举机", "腘绳肌弯举机", "大腿后侧训练机", "leg curl machine"],
+      "category": "固定器械",
+      "target_muscles": ["腘绳肌"],
+      "exercise_ids": ["leg_curl"],
+      "setup": [
+        "俯卧式：俯卧在垫上，腿垫放在脚踝上方；坐姿式：腿垫在脚踝上方，大腿垫压住大腿",
+        "让膝关节的轴心与器械的转轴对齐",
+        "双手握住把手，把配重销完全插入"
+      ],
+      "steps": [
+        "腘绳肌发力，把小腿向臀部方向弯起",
+        "弯到最大角度时停顿 1 秒",
+        "缓慢还原到膝盖接近伸直",
+        "全程髋部贴垫，不要抬起臀部借力"
+      ],
+      "breathing": "弯起时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "臀部抬起、用腰腹借力", "fix": "髋部贴垫，减轻重量", "short_term_risk": "腰部容易代偿", "long_term_risk": "下背容易劳损"},
+        {"error": "重量过大，只在半程快速晃动", "fix": "减轻重量做全程", "short_term_risk": "大腿后侧可能出现抽筋样不适", "long_term_risk": "训练效果打折"},
+        {"error": "还原时突然放松，让配重坠落", "fix": "控制还原速度", "short_term_risk": "大腿后侧可能被突然牵拉", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["腘绳肌拉伤", "膝痛"],
+      "alternatives": [
+        {"name": "罗马椅", "reason": "同样练臀部和大腿后侧的髋伸动作"}
+      ],
+      "variations": {"easier": "减轻重量，或做单腿", "harder": "增加重量，或做单腿"},
+      "notes": "俯卧式和坐姿式是两种机型，只是姿势不同，动作要领相同。"
+    },
+    {
+      "id": "hip_thrust_machine",
+      "name": "臀推机",
+      "aliases": ["臀桥机", "臀冲机", "臀推器", "hip thrust machine"],
+      "category": "固定器械",
+      "target_muscles": ["臀", "腘绳肌"],
+      "exercise_ids": ["hip_thrust", "glute_bridge"],
+      "setup": [
+        "调整靠垫到肩胛骨下缘，让上背在动作中稳定地靠在垫上",
+        "把髋垫调到贴合骨盆前侧，双脚踩住踏板，膝盖约 90°",
+        "臀部离开支撑之前，先插好配重销，双脚踩实"
+      ],
+      "steps": [
+        "下巴微收，核心收紧，臀部和腘绳肌发力把髋向上顶",
+        "顶到髋部完全伸展、躯干与地面平行即可，不要过度反弓腰部",
+        "顶端停顿 1–2 秒，主动收紧臀部",
+        "缓慢下放，不要让配重片撞在一起"
+      ],
+      "breathing": "上顶时呼气，下放时吸气",
+      "common_errors": [
+        {"error": "顶端过度反弓腰部、头向后仰", "fix": "顶端收住，看向前方，肋骨下沉", "short_term_risk": "腰部可能出现不适", "long_term_risk": "下背容易劳损"},
+        {"error": "双脚离身体太远，变成大腿后侧在发力", "fix": "小腿接近垂直地面，膝盖约 90°", "short_term_risk": "大腿后侧容易抽筋", "long_term_risk": "训练效果打折"},
+        {"error": "靠垫压在颈椎上", "fix": "把靠垫移到肩胛骨下缘", "short_term_risk": "颈部容易出现不适", "long_term_risk": "颈部容易劳损"},
+        {"error": "下放过快、臀部完全落下", "fix": "控制下放，保持张力", "short_term_risk": "训练效果打折", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["腰突", "下背痛"],
+      "alternatives": [
+        {"name": "罗马椅", "reason": "同样以臀部发力，负荷更轻"},
+        {"name": "哑铃架", "reason": "用哑铃做臀桥，重量更容易调"}
+      ],
+      "variations": {"easier": "减轻重量，或做自重臀桥", "harder": "增加重量，或做单腿臀推"},
+      "notes": ""
+    },
+    {
+      "id": "hip_abduction_machine",
+      "name": "髋外展机",
+      "aliases": ["大腿外展机", "外展机", "坐姿髋外展机", "hip abduction machine"],
+      "category": "固定器械",
+      "target_muscles": ["臀"],
+      "exercise_ids": ["hip_abduction"],
+      "setup": [
+        "调整座椅，让膝盖外侧或大腿外侧贴住腿垫",
+        "把起始角度调到双腿能舒服并拢的位置",
+        "背部贴住靠垫，双手握住把手"
+      ],
+      "steps": [
+        "双腿沿轨道向外打开，直到臀部有明显收紧感",
+        "末端停顿 1 秒",
+        "缓慢并拢还原，不要让配重片撞在一起",
+        "全程躯干稳定，不要左右摇摆"
+      ],
+      "breathing": "外展时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "重量过大，身体前后晃动借力", "fix": "减轻重量，背部贴垫", "short_term_risk": "腰部容易代偿", "long_term_risk": "动作变形"},
+        {"error": "靠惯性猛甩腿垫", "fix": "放慢速度", "short_term_risk": "髋部可能出现抽筋样不适", "long_term_risk": "—"},
+        {"error": "躯干前倾或后仰，改变受力位置", "fix": "躯干垂直、贴住靠垫", "short_term_risk": "训练目标偏移", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["髋关节", "腹股沟拉伤"],
+      "alternatives": [
+        {"name": "绳索训练器", "reason": "可以站姿做髋外展，更多核心参与"}
+      ],
+      "variations": {"easier": "减轻重量，缩小活动范围", "harder": "增加重量，或身体略前倾加大幅度"},
+      "notes": "部分机型外展和内收是同一台机器，使用前先确认腿垫的方向。"
+    },
+    {
+      "id": "hip_adduction_machine",
+      "name": "髋内收机",
+      "aliases": ["大腿内收机", "内收机", "坐姿髋内收机", "hip adduction machine"],
+      "category": "固定器械",
+      "target_muscles": ["内收肌"],
+      "exercise_ids": ["hip_adduction"],
+      "setup": [
+        "调整座椅，让膝盖内侧或大腿内侧贴住腿垫",
+        "把起始角度调到双腿打开、大腿内侧有轻度拉伸但不勉强",
+        "背部贴住靠垫，双手握住把手"
+      ],
+      "steps": [
+        "大腿内侧发力，把双腿向中间合拢",
+        "末端停顿 1 秒",
+        "缓慢还原到起始角度",
+        "全程躯干稳定"
+      ],
+      "breathing": "合拢时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "起始角度过大，大腿内侧过度拉伸", "fix": "把起始角度调小一点", "short_term_risk": "腹股沟可能出现牵拉不适", "long_term_risk": "内收肌容易劳损"},
+        {"error": "重量过大、猛甩腿垫", "fix": "减轻重量，放慢速度", "short_term_risk": "腹股沟可能出现抽筋样不适", "long_term_risk": "—"},
+        {"error": "身体后仰借力", "fix": "背部贴垫", "short_term_risk": "腰部容易代偿", "long_term_risk": "动作变形"}
+      ],
+      "avoid_if": ["腹股沟拉伤", "内收肌拉伤", "髋关节"],
+      "alternatives": [
+        {"name": "绳索训练器", "reason": "可以站姿做内收，更多核心参与"}
+      ],
+      "variations": {"easier": "减轻重量，缩小活动范围", "harder": "增加重量，或延长停顿时间"},
+      "notes": "腹股沟有拉伤史时，大腿内侧的过度拉伸可能引起不适，建议先减小活动范围和重量。"
+    },
+    {
+      "id": "calf_raise_machine",
+      "name": "站姿提踵机",
+      "aliases": ["提踵机", "小腿训练机", "站姿小腿训练机", "standing calf raise machine"],
+      "category": "固定器械",
+      "target_muscles": ["小腿"],
+      "exercise_ids": ["standing_calf_raise"],
+      "setup": [
+        "把肩垫调到站直时刚好压在肩上的高度",
+        "前脚掌踩在踏板边缘，脚跟悬空，手扶把手",
+        "先用轻重量试一次，确认轨道顺畅"
+      ],
+      "steps": [
+        "脚跟缓慢下沉，直到小腿有拉伸感",
+        "前脚掌发力，把脚跟抬到最高点",
+        "顶端停顿 1–2 秒",
+        "缓慢下放，全程膝盖保持微屈"
+      ],
+      "breathing": "上提时呼气，下放时吸气",
+      "common_errors": [
+        {"error": "靠反弹快速上下，幅度很小", "fix": "放慢速度，做全程", "short_term_risk": "跟腱被反复弹震", "long_term_risk": "小腿和跟腱容易劳损"},
+        {"error": "膝盖完全锁死", "fix": "膝盖保持微屈", "short_term_risk": "膝部压力增大", "long_term_risk": "膝部容易出现不适"},
+        {"error": "脚跟下沉过多，小腿过度拉伸", "fix": "下放到有拉伸感即可", "short_term_risk": "小腿可能出现抽筋样不适", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["跟腱炎", "踝扭伤", "小腿拉伤", "足底筋膜炎"],
+      "alternatives": [
+        {"name": "坐姿提踵", "reason": "屈膝完成，对跟腱的牵拉更小"},
+        {"name": "史密斯机", "reason": "可以站在踏板上用杠铃做提踵，幅度自己控制"}
+      ],
+      "variations": {"easier": "减轻重量，或做自重提踵", "harder": "增加重量，或做单腿"},
+      "notes": ""
+    },
+    {
+      "id": "treadmill",
+      "name": "跑步机",
+      "aliases": ["跑台", "跑步器", "treadmill"],
+      "category": "有氧器械",
+      "target_muscles": ["心肺", "小腿"],
+      "exercise_ids": ["treadmill_run"],
+      "setup": [
+        "把安全夹夹在衣服上，它连着紧急停止开关",
+        "站在侧边踏条上，先设较低的速度再启动",
+        "确认跑带两侧和身后没有障碍物"
+      ],
+      "steps": [
+        "从快走开始，逐步加速到目标速度",
+        "身体直立，目视前方，不要扶着扶手跑",
+        "调整速度或坡度时逐级调节",
+        "结束时逐级降速到步行，再按停止"
+      ],
+      "breathing": "自然呼吸；能说短句的强度比较合适",
+      "common_errors": [
+        {"error": "跑带还在高速时直接跳上去", "fix": "等跑带停稳或降到步行速度再上", "short_term_risk": "有摔倒的风险", "long_term_risk": "—"},
+        {"error": "坡度过大时身体前倾抓扶手", "fix": "降低坡度，松开扶手保持直立", "short_term_risk": "肩背容易紧张", "long_term_risk": "腰部容易疲劳"},
+        {"error": "一上来就用冲刺速度", "fix": "先走或慢跑 3–5 分钟热身", "short_term_risk": "容易气短、心慌", "long_term_risk": "下肢容易劳损"},
+        {"error": "跑完立刻停下、站在原地", "fix": "逐步降速，再慢走几分钟", "short_term_risk": "可能出现头晕", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["膝痛", "髌腱炎", "跟腱炎", "踝扭伤"],
+      "alternatives": [
+        {"name": "椭圆机", "reason": "没有落地冲击，对膝、踝更友好"},
+        {"name": "动感单车", "reason": "坐姿有氧，冲击更小"}
+      ],
+      "variations": {"easier": "快走或坡度走", "harder": "提高速度或坡度，做间歇跑"},
+      "notes": "距离以跑带显示的里程为准；穿平底跑鞋，不要光脚。"
+    },
+    {
+      "id": "elliptical_machine",
+      "name": "椭圆机",
+      "aliases": ["椭圆仪", "太空漫步机", "elliptical"],
+      "category": "有氧器械",
+      "target_muscles": ["心肺", "全身"],
+      "exercise_ids": ["elliptical"],
+      "setup": [
+        "踏上踏板之前先握住固定把手，避免踏板滑动",
+        "从最低阻力开始，再逐步上调",
+        "整个脚掌踩在踏板上，脚跟不要抬起"
+      ],
+      "steps": [
+        "踩动踏板，同时推动活动把手，手脚配合",
+        "身体直立，不要把上身压在把手上",
+        "保持在能说话的强度",
+        "结束时逐步降低阻力，慢走几分钟再下来"
+      ],
+      "breathing": "自然呼吸",
+      "common_errors": [
+        {"error": "身体前倾，把重量压在把手上", "fix": "身体直立，只是轻扶把手", "short_term_risk": "肩背容易紧张", "long_term_risk": "腰部容易疲劳"},
+        {"error": "脚跟离地，只用前脚掌踩", "fix": "整个脚掌踩实踏板", "short_term_risk": "小腿容易疲劳", "long_term_risk": "—"},
+        {"error": "脚离开踏板，下一脚踩空", "fix": "全程脚贴踏板", "short_term_risk": "踏板可能撞到小腿", "long_term_risk": "—"},
+        {"error": "阻力为零，靠惯性猛蹬", "fix": "加一点阻力，匀速蹬", "short_term_risk": "膝部可能出现不适", "long_term_risk": "训练效果打折"}
+      ],
+      "avoid_if": ["踝扭伤"],
+      "alternatives": [
+        {"name": "动感单车", "reason": "坐姿有氧，对膝盖冲击更小"},
+        {"name": "跑步机", "reason": "需要更明确的走跑训练时"}
+      ],
+      "variations": {"easier": "低阻力、短时间", "harder": "加阻力，或做间歇"},
+      "notes": ""
+    },
+    {
+      "id": "rowing_machine",
+      "name": "划船机",
+      "aliases": ["划船器", "划船仪", "测功仪", "rower", "rowing machine", "Concept2"],
+      "category": "有氧器械",
+      "target_muscles": ["心肺", "背", "腘绳肌"],
+      "exercise_ids": ["rowing_machine"],
+      "setup": [
+        "调整脚套或脚踏板，让束带固定在脚掌前部",
+        "设置阻力档位（常见 3–5 档），初学者从低档开始",
+        "坐到座垫上，膝盖弯曲，手臂前伸握住把手"
+      ],
+      "steps": [
+        "先蹬腿，身体微微后倾，再把把手拉到下胸",
+        "还原顺序相反：先伸手臂，再身体前倾，最后屈膝",
+        "保持节奏连贯，不要猛拉把手",
+        "结束时先把把手放回原位，再解开脚套"
+      ],
+      "breathing": "拉桨时呼气，回桨时吸气",
+      "common_errors": [
+        {"error": "顺序错：先用手臂拉，再蹬腿", "fix": "先蹬腿，再身体后倾，最后手臂", "short_term_risk": "腰部容易紧张", "long_term_risk": "下背容易劳损"},
+        {"error": "蹬腿时膝盖完全锁死、身体后仰过多", "fix": "保留一点屈膝，后倾约 10°", "short_term_risk": "腰部压力增大", "long_term_risk": "下背容易出现不适"},
+        {"error": "回桨时身体过早前压", "fix": "先伸手，再前倾，最后屈膝", "short_term_risk": "动作卡顿", "long_term_risk": "—"},
+        {"error": "握把手过紧、手腕上翘", "fix": "放松手指，手腕中立", "short_term_risk": "前臂过早疲劳", "long_term_risk": "腕部容易劳损"}
+      ],
+      "avoid_if": ["腰突", "椎间盘", "下背痛", "膝痛"],
+      "alternatives": [
+        {"name": "动感单车", "reason": "腰背几乎不受力"},
+        {"name": "椭圆机", "reason": "不需要掌握蹬腿拉桨的节奏"}
+      ],
+      "variations": {"easier": "低阻力，分段做（每段 500 米）", "harder": "提高阻力，或做间歇"},
+      "notes": "划船机是全身性有氧；腰背有旧伤的人先从低阻力、短时间开始，出现不适就停。"
+    },
+    {
+      "id": "stationary_bike",
+      "name": "动感单车",
+      "aliases": ["健身车", "固定自行车", "磁控车", "单车", "exercise bike", "spin bike"],
+      "category": "有氧器械",
+      "target_muscles": ["心肺"],
+      "exercise_ids": ["stationary_bike"],
+      "setup": [
+        "调座椅高度：脚踩到最低点时膝盖接近伸直但保留微屈",
+        "调座椅前后位置：踏板与曲柄平行时，前脚掌的膝盖垂线大致落在踏板轴上",
+        "调好把手高度，双脚固定在脚踏或锁踏上，检查阻力旋钮"
+      ],
+      "steps": [
+        "先低速空骑 3–5 分钟热身",
+        "逐步加阻力和转速到目标强度",
+        "保持躯干稳定，不要左右大幅摇摆",
+        "结束时逐步降速，再拉伸大腿和小腿"
+      ],
+      "breathing": "自然呼吸",
+      "common_errors": [
+        {"error": "座椅过低，膝盖在最高点过度弯曲", "fix": "把座椅调高", "short_term_risk": "膝盖前侧容易酸痛", "long_term_risk": "膝部容易劳损"},
+        {"error": "座椅过高，臀部左右晃动、脚够不到踏板", "fix": "把座椅调低一点", "short_term_risk": "髋部可能出现不适", "long_term_risk": "腰部和膝部容易劳损"},
+        {"error": "阻力过小，靠惯性高速蹬", "fix": "加一点阻力，保持可控的转速", "short_term_risk": "膝部压力增大", "long_term_risk": "训练效果打折"},
+        {"error": "站起身猛蹬时身体大幅摇晃", "fix": "减小阻力，保持躯干稳定", "short_term_risk": "腰部容易紧张", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["膝痛"],
+      "alternatives": [
+        {"name": "椭圆机", "reason": "站姿有氧，手脚都参与"},
+        {"name": "划船机", "reason": "上身参与更多的全身有氧"}
+      ],
+      "variations": {"easier": "低阻力、坐姿匀速", "harder": "加阻力，做站姿间歇"},
+      "notes": "团课的强度较高，新手先按自己的节奏骑，不必跟满全场。"
+    },
+    {
+      "id": "stair_climber",
+      "name": "爬楼机",
+      "aliases": ["爬楼梯机", "楼梯机", "登阶机", "阶梯机", "爬梯机", "stairmaster", "stair climber"],
+      "category": "有氧器械",
+      "target_muscles": ["心肺", "臀", "小腿"],
+      "exercise_ids": ["stair_climber"],
+      "setup": [
+        "从最低的速度档位开始",
+        "站在踏板中间，双脚都不要踩到最边缘",
+        "手轻扶把手，不要把身体重量全压上去"
+      ],
+      "steps": [
+        "启动后一步一步踩实，不要跨步",
+        "身体直立，目视前方",
+        "逐级提速到目标强度",
+        "结束时逐级降速，踏板完全停稳后再下来"
+      ],
+      "breathing": "自然呼吸",
+      "common_errors": [
+        {"error": "身体前倾趴在把手上", "fix": "身体直立，轻扶把手", "short_term_risk": "肩背容易紧张", "long_term_risk": "腰部容易疲劳"},
+        {"error": "速度过快时只踩脚尖", "fix": "降低速度，整只脚踩实", "short_term_risk": "脚踝不稳、小腿疲劳", "long_term_risk": "踝和膝容易劳损"},
+        {"error": "只踩到踏板的一半", "fix": "踩在踏板中间", "short_term_risk": "有踩空、崴脚的风险", "long_term_risk": "—"},
+        {"error": "踏板没停稳就下来", "fix": "等踏板完全停稳", "short_term_risk": "有摔倒的风险", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["髌腱炎", "髌骨软化", "膝痛", "踝扭伤"],
+      "alternatives": [
+        {"name": "椭圆机", "reason": "没有登阶动作，对膝盖更友好"},
+        {"name": "动感单车", "reason": "坐姿有氧，冲击更小"}
+      ],
+      "variations": {"easier": "低速、短时间", "harder": "提速，或做间歇"},
+      "notes": "膝关节有疼痛或有髌腱、髌骨问题时，持续登阶可能引起不适，建议先换成椭圆机或单车。"
+    },
+    {
+      "id": "pull_up_bar",
+      "name": "引体向上架",
+      "aliases": ["单杠", "引体架", "高位单杠", "单杠区", "引体向上器", "pull up bar"],
+      "category": "自由重量/辅助",
+      "target_muscles": ["背", "肱二头肌", "核心"],
+      "exercise_ids": ["pull_up", "chin_up", "hanging_leg_raise"],
+      "setup": [
+        "选择正手（手心朝前）或反手（手心朝自己）握法，握距略宽于肩",
+        "用全握握紧单杠，身体悬垂稳定后再开始",
+        "需要辅助时使用弹力带或辅助引体机，从能完成 5–6 次的辅助量开始"
+      ],
+      "steps": [
+        "先把肩胛下沉，不要耸肩",
+        "背部和手臂发力把身体拉起，直到下巴接近或略高于杠",
+        "缓慢下放，直到手臂接近伸直",
+        "做完松手前先确认脚下有落脚的位置"
+      ],
+      "breathing": "拉起时呼气，下放时吸气",
+      "common_errors": [
+        {"error": "靠蹬腿、摆腰借力", "fix": "收紧核心，身体保持稳定", "short_term_risk": "动作可能失控", "long_term_risk": "肩部容易受冲击"},
+        {"error": "下巴够不到杠就伸脖子", "fix": "下巴接近杠即可，或改用辅助", "short_term_risk": "颈部容易出现不适", "long_term_risk": "—"},
+        {"error": "下放过快、肩部完全放松下垂", "fix": "控制下放，肩膀保持下沉", "short_term_risk": "肩关节可能被过度牵拉", "long_term_risk": "肩关节容易出现不适"},
+        {"error": "只用手臂拉，没有用背", "fix": "先下沉肩胛，肘部向后下", "short_term_risk": "手臂过早疲劳", "long_term_risk": "训练效果打折"}
+      ],
+      "avoid_if": ["肩峰撞击", "肩袖", "肩关节不稳", "肘内侧", "肘外侧"],
+      "alternatives": [
+        {"name": "高位下拉机", "reason": "坐姿、重量可调，还做不了引体时用它"}
+      ],
+      "variations": {"easier": "用弹力带或辅助引体机", "harder": "负重引体，或做屈膝抬腿"},
+      "notes": ""
+    },
+    {
+      "id": "dip_station",
+      "name": "双杠",
+      "aliases": ["双杠臂屈伸架", "平行杠", "双杠臂屈伸器", "dip station", "dip bar"],
+      "category": "自由重量/辅助",
+      "target_muscles": ["胸", "肱三头肌", "肩"],
+      "exercise_ids": ["dips"],
+      "setup": [
+        "双手握在杠的中段，手腕中立，身体悬垂稳定",
+        "需要辅助时使用辅助双杠机或弹力带",
+        "确认脚下空间足够，落地点平整"
+      ],
+      "steps": [
+        "肩胛下沉；练胸时身体略前倾，练三头时身体直立",
+        "屈肘把身体下放，直到上臂与地面大致平行或肩前侧有拉伸感",
+        "向下推起身体，顶端不完全锁死肘部",
+        "结束时屈膝落地，不要直接松手跳下"
+      ],
+      "breathing": "下放时吸气，推起时呼气",
+      "common_errors": [
+        {"error": "下放过深，肩部过度拉伸", "fix": "减小下放幅度", "short_term_risk": "肩前侧可能出现牵拉不适", "long_term_risk": "肩前侧容易出现不适"},
+        {"error": "摆腿、蹬腿借力", "fix": "收紧核心，可以屈膝交叉小腿", "short_term_risk": "动作可能失控", "long_term_risk": "—"},
+        {"error": "顶端肘部完全锁死", "fix": "保留一点屈肘", "short_term_risk": "肘部压力增大", "long_term_risk": "肘部容易劳损"},
+        {"error": "耸肩、脖子缩起", "fix": "肩膀下沉，脖子放松", "short_term_risk": "颈肩容易紧张", "long_term_risk": "颈肩容易疲劳"}
+      ],
+      "avoid_if": ["肩峰撞击", "肩袖", "肩关节不稳", "肘尖"],
+      "alternatives": [
+        {"name": "坐姿推胸器", "reason": "轨迹固定，肩部负荷通常更小"}
+      ],
+      "variations": {"easier": "用辅助双杠机或弹力带", "harder": "负重双杠臂屈伸"},
+      "notes": "肩部有旧伤的人，下放的最低点可能引起不适；建议减小幅度，出现疼痛就停。"
+    },
+    {
+      "id": "preacher_curl_bench",
+      "name": "牧师凳",
+      "aliases": ["牧师椅", "二头训练凳", "斜板弯举凳", "preacher curl bench"],
+      "category": "自由重量/辅助",
+      "target_muscles": ["肱二头肌"],
+      "exercise_ids": ["preacher_curl"],
+      "setup": [
+        "调整座椅，让腋窝或上臂后侧贴住斜板顶端",
+        "双手与肩同宽握杠（EZ 杠或直杠），也可以用哑铃做单臂",
+        "双脚踩实，身体坐稳"
+      ],
+      "steps": [
+        "上臂贴紧斜板，肱二头肌发力把重量弯起",
+        "顶端停顿 1 秒，挤压肱二头肌",
+        "缓慢还原，手臂不要完全伸直",
+        "全程手腕中立"
+      ],
+      "breathing": "弯起时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "手臂完全伸直，让重量自由下坠", "fix": "在完全伸直之前停住", "short_term_risk": "肘内侧可能出现牵拉不适", "long_term_risk": "肘部容易劳损"},
+        {"error": "肘部离开斜板、身体后仰借力", "fix": "减轻重量，上臂贴板", "short_term_risk": "腰部容易代偿", "long_term_risk": "训练效果打折"},
+        {"error": "重量过大时手腕向后折", "fix": "减轻重量，手腕中立", "short_term_risk": "手腕不适", "long_term_risk": "腕部容易劳损"}
+      ],
+      "avoid_if": ["肘内侧", "肘外侧", "腕部损伤"],
+      "alternatives": [
+        {"name": "绳索训练器", "reason": "全程阻力稳定，不容易突然卸力"}
+      ],
+      "variations": {"easier": "减轻重量，只做上半程", "harder": "增加重量，或做单臂"},
+      "notes": ""
+    },
+    {
+      "id": "back_extension_bench",
+      "name": "罗马椅",
+      "aliases": ["山羊挺身凳", "背屈伸凳", "挺身凳", "山羊挺身器", "back extension bench"],
+      "category": "固定器械",
+      "target_muscles": ["下背", "臀", "腘绳肌"],
+      "exercise_ids": ["hyperextension"],
+      "setup": [
+        "调整脚垫到脚踝处，让髋部顶端刚好在靠垫的上沿",
+        "双脚踩实踏板，脚垫压紧脚踝",
+        "需要负重时把杠铃片抱在胸前；先从自重开始"
+      ],
+      "steps": [
+        "身体从直立缓慢前倾，以髋部为轴折弯，背部保持中立",
+        "前倾到大腿后侧有拉伸感即可（约 45–60°）",
+        "臀部和大腿后侧发力把身体拉回直立，不要过度后仰",
+        "顶端停顿 1 秒"
+      ],
+      "breathing": "起身时呼气，前倾时吸气",
+      "common_errors": [
+        {"error": "起身时过度后仰、靠腰部反弓", "fix": "回到直立即可，主动用臀部发力", "short_term_risk": "腰部可能出现挤压不适", "long_term_risk": "下背容易劳损"},
+        {"error": "前倾时弓背", "fix": "背部保持中立，以屈髋为主", "short_term_risk": "腰部可能出现牵拉不适", "long_term_risk": "下背容易劳损"},
+        {"error": "靠惯性快速甩动身体", "fix": "放慢速度", "short_term_risk": "腰部压力增大", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["腰突", "椎间盘", "下背痛", "腘绳肌拉伤"],
+      "alternatives": [
+        {"name": "臀推机", "reason": "同样练臀部和大腿后侧，腰部负荷更小"}
+      ],
+      "variations": {"easier": "缩短活动范围，只做上半程", "harder": "抱杠铃片负重"},
+      "notes": ""
+    },
+    {
+      "id": "ab_wheel",
+      "name": "健腹轮",
+      "aliases": ["腹肌轮", "滚轮", "ab wheel", "ab roller"],
+      "category": "小器械",
+      "target_muscles": ["腹", "核心"],
+      "exercise_ids": ["ab_wheel"],
+      "setup": [
+        "跪在垫子上，双手握住轮子两侧的把手",
+        "把轮子放在膝盖正前方，先收紧核心",
+        "确认地面平整、没有小石子，轮子能顺畅滚动"
+      ],
+      "steps": [
+        "缓慢把轮子向前推，身体随之伸展，腰部不要下塌",
+        "推到能保持腰部中立的最大距离",
+        "用腹部发力把轮子拉回，回到起始位置",
+        "力不从心时先做短行程，或面对墙面做"
+      ],
+      "breathing": "前推时吸气，拉回时呼气",
+      "common_errors": [
+        {"error": "腰部下塌、臀部翘起", "fix": "收紧核心，缩短前推距离", "short_term_risk": "腰部可能出现不适", "long_term_risk": "下背容易劳损"},
+        {"error": "一次推得太远，收不回来", "fix": "减小幅度，循序渐进", "short_term_risk": "腰部压力增大", "long_term_risk": "—"},
+        {"error": "只靠手臂推拉，腹部没有发力", "fix": "想象用腹部把轮子拉回来", "short_term_risk": "训练效果打折", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["腰突", "椎间盘", "下背痛", "肩峰撞击", "肩袖", "腕部损伤"],
+      "alternatives": [
+        {"name": "平板支撑", "reason": "腰部负荷更小的核心动作，在垫子上就能做"}
+      ],
+      "variations": {"easier": "只推到一半，或面对墙面做", "harder": "站姿健腹轮"},
+      "notes": ""
+    },
+    {
+      "id": "foam_roller",
+      "name": "泡沫轴",
+      "aliases": ["泡沫滚筒", "滚轴", "泡沫滚轴", "foam roller"],
+      "category": "小器械",
+      "target_muscles": ["全身"],
+      "exercise_ids": ["foam_rolling"],
+      "setup": [
+        "把泡沫轴放在平整的地面上，需要时配一张瑜伽垫",
+        "初学者先用硬度较低的轴",
+        "准备好用于支撑身体的手肘或手"
+      ],
+      "steps": [
+        "把要放松的部位压在轴上，用手臂和腿支撑部分体重",
+        "缓慢来回滚动 30–60 秒",
+        "遇到明显酸痛的点可以停留 20–30 秒，等它慢慢减轻",
+        "换到相邻部位或另一侧"
+      ],
+      "breathing": "保持缓慢呼吸，不要憋气",
+      "common_errors": [
+        {"error": "滚得太快，来回猛搓", "fix": "放慢速度，每次只滚一小段", "short_term_risk": "皮肤和肌肉可能被搓得不适", "long_term_risk": "—"},
+        {"error": "直接滚压腰椎、膝盖后侧等骨突位置", "fix": "只滚肌肉丰厚的部位，避开关节和腰椎", "short_term_risk": "骨突处可能被压痛", "long_term_risk": "—"},
+        {"error": "把全身重量都压上去，痛到身体绷紧", "fix": "减少压力，先从软轴开始", "short_term_risk": "疼痛可能加重", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["腰突", "下背痛", "骨折"],
+      "alternatives": [
+        {"name": "静态拉伸", "reason": "同样能放松肌肉，压力更柔和"}
+      ],
+      "variations": {"easier": "用软轴，减少压上去的重量", "harder": "用硬轴或带凸点的轴"},
+      "notes": "放松以有酸痛但能忍受为度，疼痛明显加重时就停。"
+    },
+    {
+      "id": "resistance_band",
+      "name": "弹力带",
+      "aliases": ["阻力带", "拉力带", "弹力圈", "训练带", "resistance band"],
+      "category": "小器械",
+      "target_muscles": ["肩", "全身"],
+      "exercise_ids": ["band_pull_apart", "lateral_raise", "face_pull"],
+      "setup": [
+        "选择阻力合适的带子：能完成 12–15 次且动作不变形",
+        "使用前检查有没有裂纹或破口",
+        "用门锚固定时，确认门已经关严、不会被拉开"
+      ],
+      "steps": [
+        "握住带子两端，起始时带子已经稍微绷紧",
+        "缓慢拉到目标位置，末端停顿 1 秒",
+        "缓慢还原，不要让带子突然回弹",
+        "全程手腕中立、核心收紧"
+      ],
+      "breathing": "发力时呼气，还原时吸气",
+      "common_errors": [
+        {"error": "带子太长，起始时没有张力", "fix": "手往带子中间握一点", "short_term_risk": "训练效果打折", "long_term_risk": "—"},
+        {"error": "靠身体后仰或摆动借力", "fix": "减轻阻力，躯干稳定", "short_term_risk": "腰部容易代偿", "long_term_risk": "—"},
+        {"error": "松手让带子突然回弹", "fix": "缓慢还原，握紧再松手", "short_term_risk": "带子可能弹到身体", "long_term_risk": "—"},
+        {"error": "带子有裂纹仍然使用", "fix": "及时更换", "short_term_risk": "带子断裂可能弹伤皮肤", "long_term_risk": "—"}
+      ],
+      "avoid_if": ["肩关节不稳", "腕部损伤"],
+      "alternatives": [
+        {"name": "绳索训练器", "reason": "阻力可以精确调节，全程稳定"}
+      ],
+      "variations": {"easier": "用较轻的带子，或握得更靠近中间", "harder": "用更重的带子，或放慢速度"},
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# 模型路由与价格。价格来源：智谱开放平台 API 定价页（2026-12），单位：元 / 百万 tokens。
+# 所有档位都可以用 services/ai/.env 里的 MODEL_<TIER> 覆盖，例如 MODEL_FAST=glm-5.3-flashx。
+#
+# thinking 取值：
+#   always   思考不可关闭，调用时不发送 thinking 参数
+#   never    没有思考能力，调用时不发送 thinking 参数
+#   optional 默认不思考，可以按请求开启或关闭
+#   unknown  待核实，按 optional 处理；模型不支持时会自动去掉该参数重试
+# 2026-12-04 实测：glm-4.7-flash 带上 thinking=disabled 接口不报错，但推理 token 不变（约 2300 个）；
+# glm-4-flash、glm-4v-flash 的输出里没有推理 token。
+
+models:
+  glm-5.4:         {input: 8,    output: 28,  thinking: always,   vision: true,  note: "旗舰，原生多模态"}
+  glm-5.3:         {input: 8,    output: 28,  thinking: unknown, vision: false, note: "旗舰，纯文本"}
+  glm-5.3-flash:   {input: 0.8,  output: 2.8, thinking: always,   vision: true,  note: "轻量多模态"}
+  glm-5.3-flashx:  {input: 2,    output: 7,   thinking: always,   vision: true,  note: "轻量多模态高速版"}
+  glm-5v-turbo:    {input: 5,    output: 22,  thinking: unknown, vision: true,  note: "视觉理解"}
+  glm-4.7-flash:   {input: 0,    output: 0,   thinking: always,   vision: false, note: "免费文本；思考关不掉，常被限流"}
+  glm-4.7-flashx:  {input: 0.5,  output: 3,   thinking: unknown, vision: false, note: "轻量文本"}
+  glm-4.6v:        {input: 1,    output: 3,   thinking: unknown, vision: true,  note: "视觉理解"}
+  glm-4.6v-flashx: {input: 0.15, output: 1.5, thinking: unknown, vision: true,  note: "轻量视觉"}
+  glm-4.6v-flash:  {input: 0,    output: 0,   thinking: unknown, vision: true,  note: "免费视觉"}
+  glm-4.5-air:     {input: 0.8,  output: 2,   thinking: unknown, vision: false, note: "轻量文本"}
+  glm-4.5-flash:   {input: 0,    output: 0,   thinking: unknown, vision: false, note: "免费文本，上一代"}
+  glm-4-flash:     {input: 0,    output: 0,   thinking: never,   vision: false, note: "免费文本，不思考"}
+  glm-4.1v-thinking-flash: {input: 0, output: 0, thinking: unknown, vision: true, note: "免费视觉，带推理"}
+  glm-4v-flash:    {input: 0,    output: 0,   thinking: never,   vision: true,  note: "免费视觉，上一代（不在当前模型概览里）"}
+
+# 档位：场景按“需要什么能力”选档位，而不是写死模型名
+tiers:
+  fast: glm-5.3-flashx
+  strong: glm-5.4
+  # 下面三个是零余额时的兜底，速度和稳定性都明显差
+  free_text: glm-4.7-flash
+  free_vision: glm-4.6v-flash
+  vision: glm-4.6v
+
+# 场景路由。2026-12-04 用付费模型做过对比（抽取 33 条、对话 16 条含裁判打分、器械识别 5 张生成图片）：
+# glm-5.3-flashx 在三个场景上都最快，准确率和 glm-5.4 持平，单次费用约为它的 1/5；
+# glm-5.3-flash 更便宜，但慢 3 到 4 倍。所以除裁判外全部走 fast 档。
+# 账户没有余额时，可以在 .env 里用 MODEL_FAST 等覆盖成免费模型，但慢且常被限流。
+scenarios:
+  training_extraction: fast
+  equipment_identify: fast
+  equipment_personalize: fast
+  coach_chat: fast
+  conversation_summary: fast
+  judge: strong

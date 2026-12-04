@@ -1,0 +1,31 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+miniprogram_npm/
+target/
+build/
+dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- 密钥与本地配置（.env.example 除外）----
+.env
+.env.*
+!.env.example
+*.pem
+
+# ---- 本地运行数据（sqlite、评测结果、测试图片），只保留目录 ----
+data/**
+!data/**/
+!data/**/.gitkeep
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

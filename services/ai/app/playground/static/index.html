@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 私教 · 调试台</title>
+  <link rel="stylesheet" href="/playground/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">AI 私教 · 调试台</strong>
+    <span id="mode-badge" class="badge">连接中…</span>
+    <span id="key-status" class="badge">—</span>
+    <span id="mode-desc" class="topbar-desc"></span>
+    <a class="topbar-link" href="/internal/docs" target="_blank" rel="noopener">接口文档 ↗</a>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <section class="card">
+        <h2 class="card-title">用户档案</h2>
+        <textarea id="ctx-textarea" class="code" rows="14" spellcheck="false"
+          placeholder='留空则不带档案。粘贴 UserContextSnapshot 的 JSON，例如 {"nickname": "小明", "goal": "增肌"}'></textarea>
+        <p id="ctx-status" class="hint">未使用用户档案</p>
+        <div class="btn-row">
+          <button id="ctx-load-sample" type="button" class="btn">载入示例档案</button>
+          <button id="ctx-clear" type="button" class="btn btn-ghost">清空</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">模型</h2>
+        <select id="model-select">
+          <option value="">按场景路由</option>
+        </select>
+        <div id="model-hint" class="hint"></div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div id="notice-area" class="notice-area" aria-live="polite"></div>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-extract" class="tab-btn is-active" type="button" role="tab" data-tab="extract" aria-selected="true">训练记录抽取</button>
+        <button id="tab-equipment" class="tab-btn" type="button" role="tab" data-tab="equipment" aria-selected="false">器械识别</button>
+        <button id="tab-chat" class="tab-btn" type="button" role="tab" data-tab="chat" aria-selected="false">私教对话</button>
+      </nav>
+
+      <section id="panel-extract" class="panel" role="tabpanel">
+        <div class="field-row">
+          <label for="extract-sample">内置示例</label>
+          <select id="extract-sample">
+            <option value="">选一条填入下面的文本框…</option>
+          </select>
+          <label for="extract-date">今天日期</label>
+          <input id="extract-date" type="date">
+        </div>
+        <textarea id="extract-text" class="code" rows="7" spellcheck="false"
+          placeholder="粘贴一段训练记录，例如：昨天练胸，卧推 60kg 5x5，上斜哑铃卧推 22.5kg 3x10"></textarea>
+        <div class="btn-row">
+          <button id="extract-run" type="button" class="btn btn-primary">运行抽取</button>
+          <span class="hint">POST /playground/api/run/training_extraction</span>
+        </div>
+        <div id="extract-result" class="result"></div>
+      </section>
+
+      <section id="panel-equipment" class="panel" role="tabpanel" hidden>
+        <div class="equip-grid">
+          <div>
+            <div id="equip-dropzone" class="dropzone" role="button" tabindex="0" aria-label="选择或拖入器械图片">
+              <strong>点击选择图片，或把图片拖到这里</strong>
+              <span class="hint">浏览器里先压缩到最长边 1280、JPEG 质量 0.85，再上传</span>
+            </div>
+            <input id="equip-file" type="file" accept="image/*" hidden>
+            <p id="equip-file-info" class="hint">还没有选择图片</p>
+          </div>
+          <div class="preview-wrap">
+            <img id="equip-preview" alt="待识别的图片预览" hidden>
+          </div>
+        </div>
+        <div class="field-row">
+          <label for="equip-hint">用户提示（可选）</label>
+          <input id="equip-hint" type="text" maxlength="200" placeholder="例如：健身房里练背的器械">
+        </div>
+        <p id="equip-model-warning" class="alert alert-warning" hidden></p>
+        <div class="btn-row">
+          <button id="equip-run" type="button" class="btn btn-primary">识别</button>
+          <span class="hint">POST /playground/api/run/equipment_recognition</span>
+        </div>
+        <div id="equip-result" class="result"></div>
+      </section>
+
+      <section id="panel-chat" class="panel" role="tabpanel" hidden>
+        <div class="panel-head">
+          <span class="hint">POST /playground/api/coach-chat/stream（SSE 流式）· 对话只保存在本页内存里</span>
+          <button id="chat-clear" type="button" class="btn btn-ghost">清空对话</button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+          <div class="chat-empty">开始和私教对话。会带上左侧的用户档案；Enter 发送，Shift+Enter 换行。</div>
+        </div>
+        <div class="chat-composer">
+          <textarea id="chat-input" rows="3" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+          <button id="chat-send" type="button" class="btn btn-primary">发送</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="calls">
+      <h2 class="card-title">本次调用</h2>
+      <div id="calls-meta"></div>
+      <div id="calls-list" class="calls-list">
+        <p class="hint">运行任意场景后，这里显示每次模型调用的 Prompt 与原始输出。</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bottom">
+    <div class="card">
+      <div class="panel-head">
+        <h2 class="card-title">最近调用</h2>
+        <button id="recent-refresh" type="button" class="btn btn-ghost">刷新</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>request_id</th>
+              <th>场景</th>
+              <th>步骤</th>
+              <th>模型</th>
+              <th>状态</th>
+              <th>耗时</th>
+              <th>token（入/出）</th>
+              <th>费用</th>
+            </tr>
+          </thead>
+          <tbody id="recent-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="panel-head">
+        <h2 class="card-title">用量统计</h2>
+        <label class="hint" for="stats-days">统计范围</label>
+        <select id="stats-days">
+          <option value="7">最近 7 天</option>
+          <option value="30" selected>最近 30 天</option>
+          <option value="90">最近 90 天</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>场景</th>
+              <th>模型</th>
+              <th>调用数</th>
+              <th>成功数</th>
+              <th>平均耗时</th>
+              <th>输入 token</th>
+              <th>输出 token</th>
+              <th>费用</th>
+            </tr>
+          </thead>
+          <tbody id="stats-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="/playground/static/app.js"></script>
+</body>
+</html>

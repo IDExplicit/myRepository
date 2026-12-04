@@ -1,0 +1,398 @@
+{
+  "$defs": {
+    "BodyMetrics": {
+      "properties": {
+        "height_cm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height Cm"
+        },
+        "weight_kg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight Kg"
+        },
+        "body_fat_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Body Fat Pct"
+        },
+        "measured_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measured On"
+        }
+      },
+      "title": "BodyMetrics",
+      "type": "object"
+    },
+    "InjuryNote": {
+      "properties": {
+        "area": {
+          "description": "部位，如“右肩”",
+          "title": "Area",
+          "type": "string"
+        },
+        "description": {
+          "description": "伤病名称或说明",
+          "title": "Description",
+          "type": "string"
+        },
+        "status": {
+          "default": "history",
+          "description": "active：当前存在；history：既往",
+          "enum": [
+            "active",
+            "history"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "medical_advice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "医嘱或禁忌",
+          "title": "Medical Advice"
+        }
+      },
+      "required": [
+        "area",
+        "description"
+      ],
+      "title": "InjuryNote",
+      "type": "object"
+    },
+    "MuscleVolume": {
+      "properties": {
+        "muscle": {
+          "description": "部位，如“胸”“背”",
+          "title": "Muscle",
+          "type": "string"
+        },
+        "sessions": {
+          "default": 0,
+          "title": "Sessions",
+          "type": "integer"
+        },
+        "hard_sets": {
+          "default": 0,
+          "description": "正式组数，不含热身",
+          "title": "Hard Sets",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "muscle"
+      ],
+      "title": "MuscleVolume",
+      "type": "object"
+    },
+    "PainNote": {
+      "properties": {
+        "area": {
+          "title": "Area",
+          "type": "string"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "出现时机，如“卧推底部”",
+          "title": "When"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity"
+        }
+      },
+      "required": [
+        "area"
+      ],
+      "title": "PainNote",
+      "type": "object"
+    },
+    "RecentSession": {
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "rpe": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rpe"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "title": "RecentSession",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "nickname": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nickname"
+    },
+    "age": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Age"
+    },
+    "sex": {
+      "anyOf": [
+        {
+          "enum": [
+            "male",
+            "female",
+            "other"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sex"
+    },
+    "goal": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "增肌 / 减脂 / 力量 / 体能 / 体态改善",
+      "title": "Goal"
+    },
+    "experience_level": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "新手 / 初级 / 中级 / 高级",
+      "title": "Experience Level"
+    },
+    "training_days_per_week": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Training Days Per Week"
+    },
+    "session_length_min": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Session Length Min"
+    },
+    "available_equipment": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Available Equipment",
+      "type": "array"
+    },
+    "injuries": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/InjuryNote"
+      },
+      "title": "Injuries",
+      "type": "array"
+    },
+    "pain_notes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PainNote"
+      },
+      "title": "Pain Notes",
+      "type": "array"
+    },
+    "body_metrics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BodyMetrics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "recent_4_week_volume": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MuscleVolume"
+      },
+      "title": "Recent 4 Week Volume",
+      "type": "array"
+    },
+    "recent_sessions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RecentSession"
+      },
+      "title": "Recent Sessions",
+      "type": "array"
+    },
+    "current_plan": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Current Plan"
+    },
+    "preferences": {
+      "default": [],
+      "description": "饮食禁忌、训练偏好等",
+      "items": {
+        "type": "string"
+      },
+      "title": "Preferences",
+      "type": "array"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "title": "UserContextSnapshot",
+  "type": "object"
+}

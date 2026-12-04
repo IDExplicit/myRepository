@@ -1,0 +1,5 @@
+{"id": "eq01", "image": "bench-press-station.jpg", "user_hint": null, "expect": {"equipment_id": "flat_bench_press_station"}}
+{"id": "eq02", "image": "lat-pulldown-machine.jpg", "user_hint": "练背的那个", "expect": {"equipment_id": "lat_pulldown_machine"}}
+{"id": "eq03", "image": "smith-machine.jpg", "user_hint": null, "expect": {"equipment_id": "smith_machine"}}
+{"id": "eq04", "image": "treadmill.jpg", "user_hint": "想做有氧", "expect": {"equipment_id": "treadmill"}}
+{"id": "eq05", "image": "pec-deck.jpg", "user_hint": "这个是练胸的吗", "expect": {"equipment_id": "pec_deck_machine"}}

@@ -1,0 +1,2180 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI 私教 · AI 服务",
+    "description": "供 Java 业务后端调用的内部接口。除 `/healthz`、`/internal/openapi.json`、`/internal/docs` 外，请求头 `X-Internal-Token` 必须等于服务端配置的内部令牌。可选请求头 `X-Request-Id` 用于串联日志，响应头会原样带回。出错时统一返回 `{\"error\": {\"code\", \"message\", \"request_id\"}}`。",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/internal/v1/ai/scenarios": {
+      "get": {
+        "summary": "场景列表",
+        "description": "返回每个场景的中文名，以及请求和结果的 JSON Schema。",
+        "operationId": "list_scenarios_internal_v1_ai_scenarios_get",
+        "parameters": [
+          {
+            "name": "x-internal-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  },
+                  "title": "Response List Scenarios Internal V1 Ai Scenarios Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少内部令牌或令牌不匹配（code=unauthorized）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "internal_token": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/ai/training-extraction": {
+      "post": {
+        "summary": "训练记录抽取",
+        "description": "把自然语言的训练记录转成结构化数据：模型负责读懂原话，代码完成单位换算、日期解析和动作名称归一化。",
+        "operationId": "training_extraction_internal_v1_ai_training_extraction_post",
+        "parameters": [
+          {
+            "name": "x-internal-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExtractionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_TrainingLogResult_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少内部令牌或令牌不匹配（code=unauthorized）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "请求参数不合法（code=validation_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型调用失败（code=llm_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "internal_token": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/ai/equipment-recognition": {
+      "post": {
+        "summary": "器械识别",
+        "description": "识别健身房器械照片并给出知识库里的使用资料；带用户档案时补充个性化提示和伤病提醒。",
+        "operationId": "equipment_recognition_internal_v1_ai_equipment_recognition_post",
+        "parameters": [
+          {
+            "name": "x-internal-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_EquipmentResult_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少内部令牌或令牌不匹配（code=unauthorized）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "请求参数不合法（code=validation_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型调用失败（code=llm_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "internal_token": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/ai/coach-chat": {
+      "post": {
+        "summary": "私教对话（非流式）",
+        "description": "结合用户档案和对话摘要生成回复，并返回安全标记、免责声明和可能更新的对话摘要。",
+        "operationId": "coach_chat_internal_v1_ai_coach_chat_post",
+        "parameters": [
+          {
+            "name": "x-internal-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoachChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope_CoachChatResult_"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少内部令牌或令牌不匹配（code=unauthorized）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "请求参数不合法（code=validation_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型调用失败（code=llm_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "internal_token": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/ai/coach-chat/stream": {
+      "post": {
+        "summary": "私教对话（流式）",
+        "description": "SSE 事件流：start → 若干 delta → meta；输出开始后出错以 error 事件结束。",
+        "operationId": "coach_chat_stream_internal_v1_ai_coach_chat_stream_post",
+        "parameters": [
+          {
+            "name": "x-internal-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Internal-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoachChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SSE 事件流：start → 若干 delta → meta；输出开始后出错以 error 事件结束",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "缺少内部令牌或令牌不匹配（code=unauthorized）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "请求参数不合法（code=validation_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型调用失败（code=llm_error）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "internal_token": []
+          }
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "summary": "健康检查",
+        "description": "返回服务状态、当前调用模式（mock / openai_compat）和版本号。不需要内部令牌。",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Healthz Healthz Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Alternative": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "reason"
+        ],
+        "title": "Alternative"
+      },
+      "ApiError": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ApiError"
+      },
+      "BodyFeedback": {
+        "properties": {
+          "soreness": {
+            "items": {
+              "$ref": "#/components/schemas/SorenessItem"
+            },
+            "type": "array",
+            "title": "Soreness",
+            "default": []
+          },
+          "energy": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy"
+          },
+          "sleep_hours": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 24.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Hours"
+          },
+          "sleep_quality": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Quality"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "title": "BodyFeedback"
+      },
+      "BodyMetrics": {
+        "properties": {
+          "height_cm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height Cm"
+          },
+          "weight_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Kg"
+          },
+          "body_fat_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body Fat Pct"
+          },
+          "measured_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured On"
+          }
+        },
+        "type": "object",
+        "title": "BodyMetrics"
+      },
+      "CallInfo": {
+        "properties": {
+          "step": {
+            "type": "string",
+            "title": "Step"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "tier": {
+            "type": "string",
+            "title": "Tier"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "attempt": {
+            "type": "integer",
+            "title": "Attempt",
+            "default": 1
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "prompt_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Tokens"
+          },
+          "completion_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Tokens"
+          },
+          "cost_yuan": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Yuan"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "output": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "step",
+          "model",
+          "tier",
+          "status"
+        ],
+        "title": "CallInfo",
+        "description": "一次模型调用的摘要，随响应返回给调试台。"
+      },
+      "Candidate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Candidate"
+      },
+      "ChatMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatMessage"
+      },
+      "CoachChatRequest": {
+        "properties": {
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessage"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Messages"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContextSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary",
+            "description": "更早对话的滚动摘要，由业务后端保存并回传"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "覆盖默认模型"
+          }
+        },
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "title": "CoachChatRequest"
+      },
+      "CoachChatResult": {
+        "properties": {
+          "reply": {
+            "type": "string",
+            "title": "Reply"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary",
+            "description": "对话变长时返回新的滚动摘要，业务后端保存后下次回传"
+          },
+          "summary_updated": {
+            "type": "boolean",
+            "title": "Summary Updated",
+            "default": false
+          },
+          "safety_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Flags",
+            "description": "pain_or_injury_mentioned / medical_topic",
+            "default": []
+          },
+          "new_pain_areas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "New Pain Areas",
+            "description": "这次新提到的疼痛部位，提示用户更新档案",
+            "default": []
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disclaimer",
+            "description": "涉及疼痛或医疗话题时返回的免责声明"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reply"
+        ],
+        "title": "CoachChatResult"
+      },
+      "CommonError": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "fix": {
+            "type": "string",
+            "title": "Fix"
+          },
+          "short_term_risk": {
+            "type": "string",
+            "title": "Short Term Risk",
+            "description": "短期不适风险",
+            "default": ""
+          },
+          "long_term_risk": {
+            "type": "string",
+            "title": "Long Term Risk",
+            "description": "长期慢性损伤隐患",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "fix"
+        ],
+        "title": "CommonError"
+      },
+      "Envelope_CoachChatResult_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/CoachChatResult"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RunMeta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[CoachChatResult]"
+      },
+      "Envelope_EquipmentResult_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/EquipmentResult"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RunMeta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[EquipmentResult]"
+      },
+      "Envelope_TrainingLogResult_": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TrainingLogResult"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RunMeta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "title": "Envelope[TrainingLogResult]"
+      },
+      "EquipmentIdentification": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "器械的中文通用名称"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "description": "识别把握，0–1",
+            "default": 0
+          },
+          "visible_parts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Visible Parts",
+            "description": "画面中能确认的结构特征",
+            "default": []
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "type": "array",
+            "title": "Candidates",
+            "description": "不确定时的候选器械",
+            "default": []
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "EquipmentIdentification",
+        "description": "视觉模型的输出。"
+      },
+      "EquipmentRequest": {
+        "properties": {
+          "image_base64": {
+            "type": "string",
+            "title": "Image Base64",
+            "description": "图片 base64，可带 data:image/jpeg;base64, 前缀"
+          },
+          "mime": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "title": "Mime",
+            "default": "image/jpeg"
+          },
+          "user_hint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Hint",
+            "description": "用户的补充说明"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContextSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "覆盖识别步骤使用的模型"
+          },
+          "personalize_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Personalize Model",
+            "description": "覆盖个性化步骤使用的模型"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image_base64"
+        ],
+        "title": "EquipmentRequest"
+      },
+      "EquipmentResult": {
+        "properties": {
+          "identification": {
+            "$ref": "#/components/schemas/EquipmentIdentification"
+          },
+          "equipment_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipment Id",
+            "description": "知识库 ID；未收录时为 null"
+          },
+          "canonical_name": {
+            "type": "string",
+            "title": "Canonical Name",
+            "description": "知识库标准名称；未收录时等于识别名称"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "knowledge_base",
+              "model_only",
+              "unknown"
+            ],
+            "title": "Source",
+            "description": "knowledge_base：资料来自知识库；model_only：知识库未收录，内容由模型生成，未经核对；unknown：模型没能认出器械（不是健身器械、太模糊等），没有可用资料"
+          },
+          "match": {
+            "$ref": "#/components/schemas/MatchInfo"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "target_muscles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Target Muscles",
+            "default": []
+          },
+          "guide": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Guide"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "personalization": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Personalization"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "identification",
+          "canonical_name",
+          "source",
+          "match"
+        ],
+        "title": "EquipmentResult"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ApiError"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "description": "统一错误格式。"
+      },
+      "ExtractionRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "today": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Today",
+            "description": "用于解析“昨天”“周三”等相对日期"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserContextSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "用户档案，用于给出伤病提醒"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "覆盖默认模型"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "ExtractionRequest"
+      },
+      "Guide": {
+        "properties": {
+          "setup": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Setup",
+            "description": "体位摆放与器械调节",
+            "default": []
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps",
+            "description": "动作流程",
+            "default": []
+          },
+          "breathing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Breathing",
+            "description": "呼吸节奏"
+          },
+          "common_errors": {
+            "items": {
+              "$ref": "#/components/schemas/CommonError"
+            },
+            "type": "array",
+            "title": "Common Errors",
+            "description": "常见代偿错误",
+            "default": []
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/Alternative"
+            },
+            "type": "array",
+            "title": "Alternatives",
+            "description": "伤病适配的替代方案",
+            "default": []
+          },
+          "variations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Variations",
+            "description": "难度变式：easier / harder",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "title": "Guide",
+        "description": "来自知识库的使用资料；未收录时为空。"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InjuryNote": {
+        "properties": {
+          "area": {
+            "type": "string",
+            "title": "Area",
+            "description": "部位，如“右肩”"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "伤病名称或说明"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "history"
+            ],
+            "title": "Status",
+            "description": "active：当前存在；history：既往",
+            "default": "history"
+          },
+          "medical_advice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medical Advice",
+            "description": "医嘱或禁忌"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area",
+          "description"
+        ],
+        "title": "InjuryNote"
+      },
+      "MatchInfo": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "alias",
+              "fuzzy",
+              "ambiguous",
+              "unknown"
+            ],
+            "title": "Status"
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "default": 0
+          },
+          "candidates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Candidates",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "status"
+        ],
+        "title": "MatchInfo",
+        "description": "知识库匹配结果。ambiguous 时 candidates 给出候选，前端应让用户选择。"
+      },
+      "MuscleVolume": {
+        "properties": {
+          "muscle": {
+            "type": "string",
+            "title": "Muscle",
+            "description": "部位，如“胸”“背”"
+          },
+          "sessions": {
+            "type": "integer",
+            "title": "Sessions",
+            "default": 0
+          },
+          "hard_sets": {
+            "type": "integer",
+            "title": "Hard Sets",
+            "description": "正式组数，不含热身",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "muscle"
+        ],
+        "title": "MuscleVolume"
+      },
+      "PainNote": {
+        "properties": {
+          "area": {
+            "type": "string",
+            "title": "Area"
+          },
+          "when": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "When",
+            "description": "出现时机，如“卧推底部”"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area"
+        ],
+        "title": "PainNote"
+      },
+      "Personalization": {
+        "properties": {
+          "suitable": {
+            "type": "boolean",
+            "title": "Suitable",
+            "description": "以用户目前的伤病情况是否适合使用",
+            "default": true
+          },
+          "personal_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Personal Notes",
+            "default": []
+          },
+          "modifications": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Modifications",
+            "description": "针对用户的调整建议",
+            "default": []
+          },
+          "cautions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cautions",
+            "description": "需要立即停止并注意的情况",
+            "default": []
+          }
+        },
+        "type": "object",
+        "title": "Personalization",
+        "description": "结合用户档案后的个性化提示，文本模型的输出。"
+      },
+      "ProcessedExercise": {
+        "properties": {
+          "raw_name": {
+            "type": "string",
+            "title": "Raw Name"
+          },
+          "exercise_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exercise Id",
+            "description": "动作库 ID；未收录时为 null"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "标准名称；未收录时等于原话"
+          },
+          "match": {
+            "$ref": "#/components/schemas/MatchInfo"
+          },
+          "muscles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Muscles",
+            "default": []
+          },
+          "caution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Caution",
+            "description": "结合用户档案给出的伤病提醒"
+          },
+          "sets": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessedSet"
+            },
+            "type": "array",
+            "title": "Sets",
+            "default": []
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "raw_name",
+          "name",
+          "match"
+        ],
+        "title": "ProcessedExercise"
+      },
+      "ProcessedSession": {
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date",
+            "description": "由代码根据 today 解析出的日期"
+          },
+          "date_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Text"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "duration_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Min"
+          },
+          "body_parts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Body Parts",
+            "default": []
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "session_rpe": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Rpe"
+          }
+        },
+        "type": "object",
+        "title": "ProcessedSession"
+      },
+      "ProcessedSet": {
+        "properties": {
+          "weight_kg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight Kg",
+            "description": "换算后的公斤重量；自重或未说明为 null"
+          },
+          "unit_converted": {
+            "type": "boolean",
+            "title": "Unit Converted",
+            "description": "是否由磅换算而来",
+            "default": false
+          },
+          "reps": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reps"
+          },
+          "rpe": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rpe"
+          },
+          "set_type": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "warmup",
+              "bodyweight",
+              "dropset",
+              "failure",
+              "timed",
+              "distance"
+            ],
+            "title": "Set Type",
+            "default": "normal"
+          },
+          "duration_sec": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Sec"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "title": "ProcessedSet"
+      },
+      "RecentSession": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "rpe": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rpe"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date"
+        ],
+        "title": "RecentSession"
+      },
+      "RunMeta": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "scenario": {
+            "type": "string",
+            "title": "Scenario"
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "safety_flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Safety Flags",
+            "default": []
+          },
+          "advisories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advisories",
+            "default": []
+          },
+          "calls": {
+            "items": {
+              "$ref": "#/components/schemas/CallInfo"
+            },
+            "type": "array",
+            "title": "Calls",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "scenario",
+          "prompt_version",
+          "provider"
+        ],
+        "title": "RunMeta"
+      },
+      "SorenessItem": {
+        "properties": {
+          "area": {
+            "type": "string",
+            "title": "Area"
+          },
+          "severity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severity"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area"
+        ],
+        "title": "SorenessItem"
+      },
+      "TrainingLogResult": {
+        "properties": {
+          "session": {
+            "$ref": "#/components/schemas/ProcessedSession"
+          },
+          "exercises": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessedExercise"
+            },
+            "type": "array",
+            "title": "Exercises"
+          },
+          "feedback": {
+            "$ref": "#/components/schemas/BodyFeedback"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "代码产生的提示：单位换算、未收录动作等",
+            "default": []
+          },
+          "unresolved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved",
+            "description": "模型无法确定的内容，前端应让用户确认",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "session",
+          "exercises",
+          "feedback"
+        ],
+        "title": "TrainingLogResult",
+        "description": "代码处理后的结果，业务后端以它为准入库。"
+      },
+      "UserContextSnapshot": {
+        "properties": {
+          "nickname": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nickname"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "male",
+                  "female",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sex"
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal",
+            "description": "增肌 / 减脂 / 力量 / 体能 / 体态改善"
+          },
+          "experience_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience Level",
+            "description": "新手 / 初级 / 中级 / 高级"
+          },
+          "training_days_per_week": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Training Days Per Week"
+          },
+          "session_length_min": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Length Min"
+          },
+          "available_equipment": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Available Equipment",
+            "default": []
+          },
+          "injuries": {
+            "items": {
+              "$ref": "#/components/schemas/InjuryNote"
+            },
+            "type": "array",
+            "title": "Injuries",
+            "default": []
+          },
+          "pain_notes": {
+            "items": {
+              "$ref": "#/components/schemas/PainNote"
+            },
+            "type": "array",
+            "title": "Pain Notes",
+            "default": []
+          },
+          "body_metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BodyMetrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recent_4_week_volume": {
+            "items": {
+              "$ref": "#/components/schemas/MuscleVolume"
+            },
+            "type": "array",
+            "title": "Recent 4 Week Volume",
+            "default": []
+          },
+          "recent_sessions": {
+            "items": {
+              "$ref": "#/components/schemas/RecentSession"
+            },
+            "type": "array",
+            "title": "Recent Sessions",
+            "default": []
+          },
+          "current_plan": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Plan"
+          },
+          "preferences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Preferences",
+            "description": "饮食禁忌、训练偏好等",
+            "default": []
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "title": "UserContextSnapshot"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "internal_token": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Internal-Token",
+        "description": "内部令牌，等于服务端配置的 AI_INTERNAL_TOKEN；服务端留空时不校验"
+      }
+    }
+  }
+}
