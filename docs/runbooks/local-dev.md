@@ -9,8 +9,7 @@
 | Git 2.40 | 可用 | |
 | JDK 17.0.6 | 可用 | 位于 `D:\Program Files\Java\jdk-17`，Maven 已在使用 |
 | Maven 3.8.8 | 可用 | |
-| Docker | **未安装** | P1 的 MySQL、Redis 需要它；需先启用 WSL2 |
-| WSL | **未安装** | |
+| Docker / WSL | **本机不装** | 部署目标是 Ubuntu 虚拟机 + Docker（见 `infra/README.md`）；本机开发用 H2，用不到 Docker |
 
 ### 命令行里 `java` 指向旧版本的问题
 
@@ -23,15 +22,9 @@ PATH 里 Oracle Java 8（`C:\ProgramData\Oracle\Java\javapath`）排在 JDK 17 �
 
 改完后新开一个终端，`java -version` 应显示 17.0.6。
 
-### P1 之前要装的东西
+### 服务器
 
-Docker Desktop 依赖 WSL2，需要管理员权限并重启：
-
-```bat
-wsl --install        :: 管理员 PowerShell，执行后重启
-```
-
-重启后安装 Docker Desktop，然后用 `infra/compose/` 里的编排文件启动 MySQL 和 Redis。
+服务器是一台 Ubuntu 虚拟机，MySQL、AI 服务、业务后端、nginx 都用 Docker 容器运行，规划和前置条件见 [infra/README.md](../../infra/README.md)。在那之前，本机开发不需要 Docker：业务后端用 H2 文件库，AI 服务直接用 Python 虚拟环境启动。
 
 ## AI 服务
 

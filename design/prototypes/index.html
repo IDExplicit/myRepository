@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 私教 · UI 原型</title>
+    <link rel="stylesheet" href="./gallery.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-inner">
+        <div class="brand">
+          <span class="brand-mark">原型</span>
+          <div>
+            <h1>AI 私教 · UI 原型</h1>
+            <p>三套风格共用同一套页面结构，只换设计令牌。样式表就是 App 在用的那份。</p>
+          </div>
+        </div>
+        <nav class="switch" id="theme-switch" aria-label="风格"></nav>
+        <nav class="switch" id="view-switch" aria-label="视图">
+          <button data-view="one" class="is-active">单页</button>
+          <button data-view="all">全部页面</button>
+        </nav>
+      </div>
+    </header>
+
+    <nav class="screens" id="screen-nav" aria-label="页面"></nav>
+
+    <main id="main"></main>
+
+    <script src="./screens.js"></script>
+    <script src="./gallery.js"></script>
+  </body>
+</html>

@@ -67,7 +67,7 @@ async for kind, payload in core.stream(run, req): ...      # kind: "delta"(文�
 
 - `LLMRequest.scenario` 是**路由场景名**（决定模型），`step` 是日志里的步骤名，二者不必相同。
 - 模型调用失败抛 `LLMError`（`kind`：timeout / rate_limit / auth / not_found / bad_request / structured_output / billing / quota / error）。
-- 客户端自动重试的只有网络错误、超时、5xx，以及 1302（账户并发已满）、1305（模型过载）两种 429，等待时间逐次翻倍。欠费（1113）和超量（1308 / 1310 / 1313）不重试，直接抛 `billing` / `quota`。流式接口只在建连阶段重试，开始输出后不重试。
+- 客户端自动重试的只有网络错误、超时、5xx，以及 429 里不属于欠费、超量的那些（业务码不是 1113 / 1308 / 1310 / 1313 的都重试，例如 1302 账户并发已满、1305 模型过载，没带业务码的也算），等待时间逐次翻倍。欠费（1113）和超量（1308 / 1310 / 1313）不重试，直接抛 `billing` / `quota`。流式接口只在建连阶段重试，开始输出后不重试。
 - `LLMRequest.thinking` 取 `"enabled"` / `"disabled"` 时会发送 `thinking` 参数；模型在 `models.yaml` 里标成 `always`（关不掉）或 `never` 的不发送。
 - 每次 `complete / structured / stream` 都会自动写 `run.calls`（`CallInfo` 列表）和 SQLite 调用日志。
 - 图片消息使用 OpenAI 兼容格式：
@@ -108,7 +108,7 @@ prompt_version("training_extraction")   # 形如 "training_extraction@v3"，以 
 - `app.core.safety`：`safety_flags(*texts)`、`red_flag_advisories(text)`、`disclaimer_for(flags)`、`new_pain_areas(text, snapshot)`
 - `app.core.log`：`new_request_id()`、`set_request_id(id)`（沿用上游传来的 ID，让两边日志对得上）、`get_request_id()`
 - `app.context.render.render_context(snapshot)`、`app.context.schema.UserContextSnapshot`
-- `app.schemas.common`：`MatchInfo`、`CallInfo`、`RunMeta`、`Envelope[T]`、`ApiError`
+- `app.schemas.common`：`MatchInfo`、`CandidateRef`、`CallInfo`、`RunMeta`、`Envelope[T]`、`ApiError`
 - `app.settings.Settings` / `get_settings()`；`app.core.llm.build_client(settings)`
 - `app.api.deps`：`get_core(request)`、`get_app_settings(request)`、`verify_token`（见第 5 节）
 
@@ -133,7 +133,7 @@ def result_model(name: str) -> type[BaseModel]       # TrainingLogResult / Equip
 
 未知场景名抛 `KeyError`。`meta.calls` 必须是 `run.calls`；`meta.prompt_version` 只填主步骤的版本，各步骤的版本在 `calls` 里。
 
-次要步骤失败不中断主结果：滚动摘要、器械个性化提示调用失败时，仍返回主结果并在 `warnings` 里说明，失败的那次调用在 `meta.calls` 里是 `status=error`。识别、回复、抽取失败则抛 `LLMError`。
+次要步骤失败不中断主结果，失败的那次调用在 `meta.calls` 里是 `status=error`。两者的表现不一样：器械个性化提示调用失败时，识别结果照常返回，`warnings` 里带一句「个性化提示暂时不可用，以下为通用资料」；滚动摘要生成失败时对话照常返回，只是 `summary_updated=false`（业务后端继续沿用旧摘要），对话结果没有 `warnings` 字段，这次失败只在 `meta.calls` 和服务日志里能看到。识别、回复、抽取失败则抛 `LLMError`。
 
 ### 4.1 training_extraction
 
@@ -153,13 +153,15 @@ def process_log(log: ExtractedLog, *, today: date, context: UserContextSnapshot 
     # text 是用户原话：模型漏抄 date_text 时，在全文里找日期
 ```
 
-- 日期：支持 `2026-12-01`、`12月1日`、`12.1`、`12/1`、今天 / 今儿 / 今晚 / 昨天 / 昨晚 / 前天 / 大前天、(这|本|上|上上)?(周|星期|礼拜)X，以及只写时段的情况（早上、晚上 → 今天）。“上周X”按日历周算。`date_text` 为空时在全文里找，但数字形式的日期只在句子开头才算：句中的 `12.5`、`RPE 7.5`、`4/5` 不是日期。找不到返回 None 并写一条 warning。
+- 日期：支持 `2026-12-01`、`12月1日`、`12.1`、`12/1`、今天 / 今儿 / 今晚 / 昨天 / 昨晚 / 前天 / 大前天、(这|本|上|上上|上上上)?(周|星期|礼拜)X，以及只写时段的情况（早上、晚上 → 今天）。“上周X”按日历周算。`date_text` 为空时在全文里找，但数字形式的日期只在句子开头才算：句中的 `12.5`、`RPE 7.5`、`4/5` 不是日期。找不到返回 None 并写一条 warning。
+- 周几前面还挂着别的修饰语的说法不解析：「上个月最后一个星期五」「月初的周一」「下周三」。确定性代码不猜这种日期，整句当作解析不出来（也不会再被句中的「下午」当成今天），warning 提示无法解析，日期由用户在确认卡片上选。实测不挡的话，「上个月最后一个星期五」会被悄悄解析成本周的星期五。
 - 模型自己补的日期不作数：原话里没有任何日期说法、`date_text` 也不是从原话里抄的，按“未提供”处理，默认值由应用层决定（实测有模型会给没写日期的原话直接填上今天）。
 - 重量：`unit == "lb"` 换算成公斤（1 lb = 0.45359237，保留 2 位），`unit_converted=True`，整份记录只提示一次“已将磅换算为公斤”。
 - `session.duration_min`：用户明说了整次训练时长就有值（Prompt v3 约定模型只抄明说的总时长，不把各动作的时长相加）。整次只做了一个计时动作时（“跑步机 5 公里，用时 32 分钟”），代码把这个动作的时长作为整次时长；做了多个动作又没说总时长时是 None，各组的时长在 `duration_sec` 里，要不要相加由应用层决定。实测不把这条写清楚时，模型有时自己相加、有时留空。
 - 相邻的同名条目先合成一条再处理（组数按顺序拼接，备注用「；」连接）。实测模型偶尔把一个动作输出成“有组数的一条 + 一条空的”两条同名记录。只合并相邻的：训练中途又回来做几组同一个动作时，两条之间隔着别的动作，保持原样。
-- 每个动作用 `kb.normalize(raw_name)` 归一化；`ambiguous` 的 match 保留候选，`id` 为 None。
-- `caution` 用 `kb.caution_for(条目, context)`，结合用户伤病给出提醒。
+- 每个动作用 `kb.normalize(raw_name)` 归一化；`ambiguous` 的 match 保留候选，`id` 为 None，动作本身的 `muscles` 为空、`caution` 为 None（动作还没有选定）。
+- 候选带「选了它之后该入库的值」：`ambiguous` 时由这里（场景层）给每个候选填上 `muscles`（动作库该条目的 `muscles`）和 `caution`（对该候选的条目调用 `kb.caution_for(条目, context)`，没有档案或没有命中伤病就是 None）。用户在小程序里选中候选后，前端直接拿这两个值入库，不用再调一次 AI 服务；不带的话，入库的动作没有部位，各部位训练量的统计会漏掉它，伤病提醒也丢了。
+- 动作自身的 `caution` 用 `kb.caution_for(条目, context)`，结合用户伤病给出提醒。
 - `warnings`：单位换算、未收录动作、无法解析的日期等。`unresolved`：模型的 `ambiguous` + 未收录动作 + 需要用户选择的动作。
 
 ### 4.2 equipment_recognition
@@ -264,7 +266,9 @@ def get_equipment_kb() -> EquipmentKB
 def clear_knowledge_cache() -> None        # 改了数据文件后，让下一次 get_* 重新加载
 ```
 
-`normalize` 的匹配顺序：标准名完全一致（exact，1.0）→ 别名完全一致（alias，0.95；一个别名对应多个动作时，用原文里的器械词（哑铃 / 杠铃 / 绳索 / 固定器械 / 自重 / 单杠 / 双杠 …）和部位词消歧，仍分不出就是 ambiguous，`id=None`、`candidates` 给候选）→ 原文包含别名或标准名（取最长的，alias，0.85；但如果原话里出现了该动作本身不用的器械，例如“瑜伽球卷腹”，说明是没收录的另一个变式，降级为 fuzzy，0.7）→ 相似度 ≥ 0.66（fuzzy，分值 = 相似度 × 0.8；前两名相差不到 0.05 时判 ambiguous）→ unknown。
+`normalize` 的匹配顺序：标准名完全一致（exact，1.0）→ 别名完全一致（alias，0.95；一个别名对应多个动作时，用原文里的器械词（哑铃 / 杠铃 / 绳索 / 固定器械 / 自重 / 单杠 / 双杠 …）和部位词消歧，仍分不出就是 ambiguous，`id=None`、`candidates` 给候选，每项带 `id` 和 `name`，用户选中后业务后端能直接按 ID 入库；`normalize` 返回的候选里 `muscles` 是 `[]`、`caution` 是 None，这两个值由场景层补，见下）→ 原文包含别名或标准名（取最长的，alias，0.85；但如果原话里出现了该动作本身不用的器械，例如“瑜伽球卷腹”，说明是没收录的另一个变式，降级为 fuzzy，0.7）→ 相似度 ≥ 0.66（fuzzy，分值 = 相似度 × 0.8；前两名相差不到 0.05 时判 ambiguous）→ unknown。
+
+`CandidateRef` 的 `muscles` 和 `caution` 表示「选了该候选之后该入库的值」，由场景层填（`postprocess.process_log`，见 4.1），`normalize` 自己不填：知识层只做匹配，不知道用户是谁，而 `caution` 要结合用户档案。少了这两个值，用户在小程序里选中候选后动作就没有部位，各部位训练量的统计会漏掉它。器械的 `lookup` 不经过这一步，候选的 `muscles` 一直是 `[]`、`caution` 是 None。
 
 `caution_for`：`avoid_if` 里的关键词命中用户档案（伤病描述、部位、疼痛部位或时机）→ 返回一句提醒，包含该动作的高负荷关节和替代动作名称；没有命中返回 None。
 

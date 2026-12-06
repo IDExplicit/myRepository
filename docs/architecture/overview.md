@@ -3,11 +3,11 @@
 ## 整体结构
 
 ```
-微信小程序
+微信小程序 / H5 网页（uni-app：Vue 3 + TypeScript，同一套代码）
     │ HTTPS（体验版阶段：打开调试模式跳过域名校验）
     ▼
 Spring Boot 业务后端 ── MySQL（用户、训练、体态、饮食、计划、对话）
-    │                  ── Redis（会话）
+    │                  ── Redis（登录的刷新令牌；accessToken 是不落库的 JWT，只校验签名）
     │ 内网 HTTP + X-Internal-Token
     ▼
 FastAPI AI 服务（无状态）
@@ -23,6 +23,10 @@ FastAPI AI 服务（无状态）
 AI 生态在 Python（模型 SDK、向量化、评测工具），业务生态在 Java（Spring Boot、MyBatis-Plus）。拆开的代价是两套契约和两套测试，换来的是两边各自用最顺手的工具，并且 AI 效果的迭代不依赖业务侧进度。
 
 为了让这个代价尽量小，定了一条硬规矩：**AI 服务无状态**。它不连业务数据库，需要的所有输入（包括用户档案快照）由 Java 随请求传入。这样 AI 服务可以单独启动、单独测试、单独用调试台迭代。
+
+### 为什么前端用 uni-app
+
+业务后端和 AI 服务之间只有 HTTP，前端用什么技术都能接。选 uni-app（Vue 3 + TypeScript）而不是原生小程序，是因为同一套代码能同时编译出微信小程序和 H5：小程序是日常入口，H5 让界面可以直接在浏览器里打开、调试和回归，不依赖微信开发者工具。代价是多一层编译，以及少数微信专有能力（比如流式对话）要按平台分开写。
 
 ### 为什么 AI 服务内部要分四层
 
@@ -52,3 +56,4 @@ AI 生态在 Python（模型 SDK、向量化、评测工具），业务生态在
 - Java → AI 服务：`contracts/ai-service.openapi.json`，由 `tools/export_contracts.py` 从 FastAPI 代码导出，Java 侧用它生成客户端。
 - 用户档案快照：`contracts/user-context.schema.json`。Java 负责从数据库组装，AI 服务只负责渲染进 Prompt。
 - 模块内部约定：[ai-service-interfaces.md](ai-service-interfaces.md)。
+- 前端 → 业务后端：[app-api.md](app-api.md)。

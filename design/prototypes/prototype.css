@@ -1,0 +1,281 @@
+/* 原型专用的外壳：状态栏 / 导航栏 / tabBar 的模拟、以及浏览器默认样式的重置。
+ * 这些只服务于设计原型，App 用不到（App 里这几样是原生组件）。 */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--bg);
+}
+/* 原型里导航栏是固定在顶上的，内容从它下面开始 */
+.app {
+  padding-top: var(--window-top, 0px);
+}
+button,
+input,
+textarea {
+  font-family: inherit;
+  outline: none;
+}
+button {
+  cursor: pointer;
+  border: none;
+}
+textarea {
+  resize: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--ph);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ---------------- 状态栏 ---------------- */
+
+.proto-status {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px 0 32px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-num);
+}
+.proto-status-icons {
+  display: flex;
+  align-items: center;
+}
+.proto-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  height: 11px;
+  margin-right: 6px;
+}
+.proto-signal i {
+  width: 3px;
+  margin-right: 1px;
+  border-radius: 1px;
+  background: var(--text);
+}
+.proto-signal i:nth-child(1) {
+  height: 4px;
+}
+.proto-signal i:nth-child(2) {
+  height: 6px;
+}
+.proto-signal i:nth-child(3) {
+  height: 8px;
+}
+.proto-signal i:nth-child(4) {
+  height: 11px;
+}
+.proto-battery {
+  width: 25px;
+  height: 12px;
+  border: 1px solid var(--text);
+  border-radius: 3.5px;
+  padding: 1.5px;
+  box-sizing: border-box;
+  position: relative;
+}
+.proto-battery::before {
+  content: '';
+  display: block;
+  width: 70%;
+  height: 100%;
+  border-radius: 1.5px;
+  background: var(--text);
+}
+.proto-battery::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 3.5px;
+  width: 2px;
+  height: 5px;
+  border-radius: 0 1px 1px 0;
+  background: var(--text);
+  opacity: 0.5;
+}
+
+/* ---------------- 导航栏（微信的样子：标题居中，右上角胶囊） ---------------- */
+
+.proto-nav {
+  position: fixed;
+  top: 44px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+}
+.proto-nav-title {
+  max-width: 55%;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.proto-back {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.proto-back .ic {
+  width: 26px;
+  height: 26px;
+}
+.proto-capsule {
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  width: 87px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 16px;
+  background: var(--surface);
+  border: var(--card-border);
+  box-shadow: 0 0 0 1px var(--border);
+  color: var(--text);
+}
+.proto-capsule::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7.5px;
+  bottom: 7.5px;
+  width: 1px;
+  background: var(--divider);
+}
+.proto-dots {
+  display: inline-flex;
+}
+.proto-dots i {
+  width: 4px;
+  height: 4px;
+  margin: 0 1.5px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.proto-target {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+  position: relative;
+}
+.proto-target::after {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 3.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+/* ---------------- tabBar（原生 tabBar 的样子） ---------------- */
+
+.proto-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  height: calc(50px + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--divider);
+}
+.proto-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text-3);
+}
+.proto-tab .ic {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 2px;
+}
+.proto-tab.is-active {
+  color: var(--accent-soft-ink);
+  font-weight: 600;
+}
+/* iPhone 的 Home 指示条 */
+.proto-home-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 8px;
+  z-index: 101;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 3px;
+  background: var(--text);
+  opacity: 0.85;
+}
+
+/* ---------------- 私教回复里的 Markdown ---------------- */
+/* 回复里的 Markdown（标题、列表、加粗）。App 里 rich-text 不认 class，由 utils/markdown.ts 写成行内样式；
+ * 这些规则只给原型用（小程序 WXSS 不认 p / li 选择器）；App 里由 utils/markdown.ts 写成行内样式，数值要和这里一致。 */
+.bubble p,
+.bubble h3,
+.bubble ul,
+.bubble ol {
+  margin: 0 0 8px;
+}
+.bubble :last-child {
+  margin-bottom: 0;
+}
+.bubble h3 {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-title);
+}
+.bubble ul,
+.bubble ol {
+  padding-left: 20px;
+}
+.bubble li {
+  margin-bottom: 4px;
+}
+.bubble code {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  font-family: var(--font-num);
+  font-size: var(--fs-md);
+}

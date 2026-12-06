@@ -1,0 +1,9 @@
+{
+  "name": "ai-fit-coach-design-tools",
+  "private": true,
+  "description": "设计工具（生成图标、tabBar PNG）。只是开发期依赖，不进 App。",
+  "type": "module",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}
