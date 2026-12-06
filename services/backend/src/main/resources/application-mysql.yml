@@ -1,0 +1,30 @@
+spring:
+  flyway:
+    # 公共脚本 + 只对 MySQL 成立的那一份（application.yml 里默认带的是 H2 的 db/migration-h2）
+    locations: classpath:db/migration,classpath:db/migration-mysql
+  datasource:
+    # 默认值是「服务器 Docker 内网里的 MySQL」的典型写法：库和账号由 compose 创建，地址、密码通过
+    # DB_URL / DB_USER / DB_PASSWORD 传入，不要写死在仓库里。
+    # allowPublicKeyRetrieval / useSSL 两个参数是为了走不带 TLS 的内网连接（MySQL 8 默认的
+    # caching_sha2_password 在非加密连接上需要它）；换成的库如果启用了 TLS，把这两个参数去掉。
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/ai_fit_coach?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:ai_fit_coach}
+    password: ${DB_PASSWORD:}
+  data:
+    redis:
+      # 和 MySQL 一样：地址、密码通过 REDIS_* 传入。服务器上 compose 设的是容器内网里的 redis:6379
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+app:
+  auth:
+    # 这里故意不给默认值：JWT_SECRET 留空时密钥长度不够，启动直接失败，并提示去 infra/.env 里设置。
+    # 不能带着 application.yml 里那个只适合本地的默认值上线
+    jwt-secret: ${JWT_SECRET:}
+    # 默认仍是内存实现，服务器上由 compose 显式设成 redis（APP_REFRESH_TOKEN_STORE=redis）
+    refresh-token-store: ${APP_REFRESH_TOKEN_STORE:memory}
+
+# 其余配置沿用 application.yml：Flyway 启动时自动建表（公共脚本在 H2 和 MySQL 上都能跑），
+# dev-login 默认关闭，需要时显式设 APP_DEV_LOGIN_ENABLED=true。

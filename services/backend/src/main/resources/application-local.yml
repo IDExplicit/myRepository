@@ -1,0 +1,19 @@
+server:
+  # local 环境开着开发者登录（填任意昵称就能登录），所以只监听本机回环地址，局域网里的其他机器连不上。
+  # 浏览器里的 H5 和开发者工具的模拟器都跑在这台电脑上，够用；连别的机器上的后端用 mysql 环境。
+  address: 127.0.0.1
+
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  dev-login-enabled: true
+  cors:
+    enabled: true
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [rid=%X{requestId}] %logger{36} - %msg%n"

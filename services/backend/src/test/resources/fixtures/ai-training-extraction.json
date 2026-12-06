@@ -1,0 +1,100 @@
+{
+  "data": {
+    "session": {
+      "date": "2026-12-03",
+      "date_text": "昨天",
+      "name": "练肩",
+      "duration_min": 50,
+      "body_parts": ["肩"],
+      "location": "健身房",
+      "session_rpe": 7
+    },
+    "exercises": [
+      {
+        "raw_name": "哑铃肩推",
+        "exercise_id": "db_shoulder_press",
+        "name": "哑铃肩推",
+        "match": {
+          "id": "db_shoulder_press",
+          "name": "哑铃肩推",
+          "status": "alias",
+          "score": 0.95,
+          "candidates": []
+        },
+        "muscles": ["肩", "肱三头肌"],
+        "caution": "你有右肩肩峰撞击史，哑铃肩推时注意不要大幅外展。",
+        "sets": [
+          {"weight_kg": 20, "unit_converted": false, "reps": 12, "rpe": null, "set_type": "normal", "duration_sec": null, "distance_m": null, "note": null},
+          {"weight_kg": 20, "unit_converted": false, "reps": 12, "rpe": 7, "set_type": "normal", "duration_sec": null, "distance_m": null, "note": null},
+          {"weight_kg": 20, "unit_converted": false, "reps": 11, "rpe": 8, "set_type": "failure", "duration_sec": null, "distance_m": null, "note": "最后一组力竭"},
+          {"weight_kg": 45.36, "unit_converted": true, "reps": 10, "rpe": null, "set_type": "normal", "duration_sec": null, "distance_m": null, "note": null}
+        ],
+        "note": null
+      },
+      {
+        "raw_name": "飞鸟",
+        "exercise_id": null,
+        "name": "飞鸟",
+        "match": {
+          "id": null,
+          "name": "飞鸟",
+          "status": "ambiguous",
+          "score": 0,
+          "candidates": [
+            {"id": "dumbbell_flye", "name": "哑铃飞鸟", "muscles": ["胸"], "caution": "你的档案提到「肩峰撞击」，哑铃飞鸟对肩有一定负荷，注意动作幅度；如有不适可换成坐姿推胸器。"},
+            {"id": "cable_crossover", "name": "绳索夹胸", "muscles": ["胸"], "caution": "你的档案提到「肩峰撞击」，绳索夹胸对肩有一定负荷，注意动作幅度；如有不适可换成坐姿推胸器。"}
+          ]
+        },
+        "muscles": [],
+        "caution": null,
+        "sets": [
+          {"weight_kg": null, "unit_converted": false, "reps": null, "rpe": null, "set_type": "timed", "duration_sec": 60, "distance_m": null, "note": "平板支撑"},
+          {"weight_kg": null, "unit_converted": false, "reps": null, "rpe": null, "set_type": "distance", "duration_sec": null, "distance_m": 2000, "note": null}
+        ],
+        "note": null
+      },
+      {
+        "raw_name": "壶铃风车",
+        "exercise_id": null,
+        "name": "壶铃风车",
+        "match": {"id": null, "name": "壶铃风车", "status": "unknown", "score": 0, "candidates": []},
+        "muscles": ["核心"],
+        "caution": null,
+        "sets": [],
+        "note": null
+      }
+    ],
+    "feedback": {
+      "soreness": [{"area": "右肩", "severity": 2, "note": "练完有点酸"}],
+      "energy": 3,
+      "sleep_hours": 7,
+      "sleep_quality": 3,
+      "notes": null
+    },
+    "warnings": ["“壶铃风车”未收录，已按原话记录", "100 磅已换算为 45.36 公斤"],
+    "unresolved": ["“飞鸟”可能是：哑铃飞鸟、绳索夹胸，请选择"]
+  },
+  "meta": {
+    "request_id": "fixture-request-id",
+    "scenario": "training_extraction",
+    "prompt_version": "training_extraction@v3",
+    "model": "glm-5.3-flashx",
+    "provider": "openai_compat",
+    "safety_flags": [],
+    "advisories": [],
+    "calls": [
+      {
+        "step": "extract",
+        "model": "glm-5.3-flashx",
+        "tier": "fast",
+        "prompt_version": "training_extraction@v3",
+        "attempt": 1,
+        "status": "ok",
+        "latency_ms": 9800,
+        "prompt_tokens": 1500,
+        "completion_tokens": 400,
+        "cost_yuan": 0.000123
+      }
+    ]
+  }
+}

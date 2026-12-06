@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: ai-fit-coach-backend
+  datasource:
+    # 默认和 local 环境的数据库：H2 文件库（MySQL 兼容模式）。相对路径以 services/backend 为工作目录，
+    # 所以必须在这个目录下启动；数据落在仓库 data/backend 下（已被 git 忽略），目录不存在时 H2 会自动创建。
+    # 连真实 MySQL 用 mysql 环境，见 application-mysql.yml。
+    url: jdbc:h2:file:../../data/backend/dev;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  flyway:
+    enabled: true
+    # db/migration 是公共脚本，H2 和 MySQL 都要能跑；只对某一种数据库成立的写法（比如表注释，两边语法不同）
+    # 放 db/migration-<数据库>，由各个环境各自带上（这里是默认的 H2，mysql 环境见 application-mysql.yml）
+    locations: classpath:db/migration,classpath:db/migration-h2
+  servlet:
+    multipart:
+      # 器械识别的照片上限是 5 MB。这里故意比它略宽：5 MB 以内由业务代码返回带 details 的 400；
+      # 超过这里的文件容器直接拒收，GlobalExceptionHandler 同样转成 400 validation_error
+      max-file-size: 6MB
+      max-request-size: 8MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+
+app:
+  ai:
+    base-url: ${AI_BASE_URL:http://127.0.0.1:8000}
+    internal-token: ${AI_INTERNAL_TOKEN:dev-internal-token}
+    # 抽取要等模型跑完，给足超时；流式对话用它当「多久没有新内容算停住」的上限
+    timeout-seconds: 180
+    # 每个用户每天能调用 AI 服务几次（抽取、私教对话、器械识别共用），0 表示不限。模型调用按 token 计费，防止单个用户无限制地用
+    daily-limit: ${APP_AI_DAILY_LIMIT:200}
+  wx:
+    app-id: ${WX_APPID:}
+    app-secret: ${WX_SECRET:}
+  auth:
+    # 签 accessToken（JWT，HS256）用的密钥，按 UTF-8 至少 32 个字节，不够会启动失败。下面这个默认值只适合本地开发；
+    # mysql 环境不给默认值（见 application-mysql.yml），部署时通过 JWT_SECRET 传入
+    jwt-secret: ${JWT_SECRET:dev-only-jwt-secret-0123456789abcdef0123456789abcdef}
+    # accessToken 的有效期（秒）
+    access-token-ttl-seconds: ${APP_ACCESS_TOKEN_TTL_SECONDS:1800}
+    # refreshToken 的有效期（天），每次刷新都重新计时
+    refresh-token-ttl-days: ${APP_REFRESH_TOKEN_TTL_DAYS:30}
+    # refreshToken 存在哪：memory（本地开发、测试，后端重启即失效）或 redis（服务器）。别的值启动失败
+    refresh-token-store: ${APP_REFRESH_TOKEN_STORE:memory}
+  storage:
+    # 器械识别上传的照片留档目录（相对 services/backend），文件名是请求 ID。设为空则不保存
+    equipment-dir: ${APP_STORAGE_EQUIPMENT_DIR:../../data/backend/equipment}
+  dev-login-enabled: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

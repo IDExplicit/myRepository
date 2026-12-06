@@ -1,0 +1,95 @@
+{
+  "data": {
+    "identification": {
+      "name": "坐姿划船机",
+      "category": "固定器械",
+      "confidence": 0.92,
+      "visible_parts": ["座垫", "胸垫", "把手", "配重片"],
+      "candidates": [
+        {"name": "高位下拉机", "confidence": 0.05},
+        {"name": "坐姿绳索划船机", "confidence": 0.03}
+      ],
+      "description": "带胸垫的坐姿推拉器械，前面是配重片"
+    },
+    "equipment_id": "machine_row_station",
+    "canonical_name": "坐姿划船机",
+    "source": "knowledge_base",
+    "match": {"id": "machine_row_station", "name": "坐姿划船机", "status": "exact", "score": 1.0, "candidates": []},
+    "category": "固定器械",
+    "target_muscles": ["背", "肱二头肌"],
+    "guide": {
+      "setup": [
+        "调整座椅高度，让把手和胸部大致同高",
+        "把胸垫调到手臂前伸时胸部刚好贴住、肩膀不顶的位置",
+        "插好配重销或装好杠铃片，先用轻重量试一次"
+      ],
+      "steps": [
+        "胸部贴住胸垫，双脚踩实，双手正握或对握把手",
+        "肩胛先下沉再后缩，把把手拉向身体",
+        "拉到末端停顿 1 秒，感受背部收紧",
+        "缓慢还原，不要让配重片撞在一起"
+      ],
+      "breathing": "后拉时呼气，还原时吸气",
+      "common_errors": [
+        {
+          "error": "身体后仰、离开胸垫借力",
+          "fix": "胸口始终贴垫，只动手臂和肩胛",
+          "short_term_risk": "腰部容易代偿",
+          "long_term_risk": "训练效果打折"
+        },
+        {
+          "error": "耸肩",
+          "fix": "先把肩胛下沉再拉",
+          "short_term_risk": "颈肩容易紧张",
+          "long_term_risk": "颈肩容易疲劳"
+        }
+      ],
+      "alternatives": [
+        {"name": "坐姿绳索划船机", "reason": "可以更换把手，行程更自由"}
+      ],
+      "variations": {"easier": "减轻重量、缩短行程", "harder": "增加重量，或做单臂划船"}
+    },
+    "personalization": {
+      "suitable": true,
+      "personal_notes": ["你有右肩肩峰撞击史"],
+      "modifications": ["不要把把手拉得过深"],
+      "cautions": ["肩前侧出现锐痛时立即停止"]
+    },
+    "warnings": []
+  },
+  "meta": {
+    "request_id": "fixture-equipment-request-id",
+    "scenario": "equipment_recognition",
+    "prompt_version": "equipment_identify@v2",
+    "model": "glm-5.4v",
+    "provider": "openai_compat",
+    "safety_flags": [],
+    "advisories": [],
+    "calls": [
+      {
+        "step": "identify",
+        "model": "glm-5.4v",
+        "tier": "vision",
+        "prompt_version": "equipment_identify@v2",
+        "attempt": 1,
+        "status": "ok",
+        "latency_ms": 3200,
+        "prompt_tokens": 1800,
+        "completion_tokens": 120,
+        "cost_yuan": 0.000410
+      },
+      {
+        "step": "personalize",
+        "model": "glm-5.3-flashx",
+        "tier": "fast",
+        "prompt_version": "equipment_personalize@v2",
+        "attempt": 1,
+        "status": "ok",
+        "latency_ms": 2100,
+        "prompt_tokens": 900,
+        "completion_tokens": 150,
+        "cost_yuan": 0.000090
+      }
+    ]
+  }
+}
