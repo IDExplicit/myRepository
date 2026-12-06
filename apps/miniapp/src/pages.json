@@ -1,0 +1,97 @@
+{
+  "pages": [
+    {
+      "path": "pages/home/home",
+      "style": {
+        "navigationBarTitleText": "AI 私教"
+      }
+    },
+    {
+      "path": "pages/history/history",
+      "style": {
+        "navigationBarTitleText": "训练记录",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": {
+        "navigationBarTitleText": "我的档案"
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录"
+      }
+    },
+    {
+      "path": "pages/log-input/log-input",
+      "style": {
+        "navigationBarTitleText": "记一笔训练"
+      }
+    },
+    {
+      "path": "pages/confirm/confirm",
+      "style": {
+        "navigationBarTitleText": "确认训练"
+      }
+    },
+    {
+      "path": "pages/detail/detail",
+      "style": {
+        "navigationBarTitleText": "训练详情"
+      }
+    },
+    {
+      "path": "pages/coach/coach",
+      "style": {
+        "navigationBarTitleText": "问私教"
+      }
+    },
+    {
+      "path": "pages/coach-history/coach-history",
+      "style": {
+        "navigationBarTitleText": "历史会话"
+      }
+    },
+    {
+      "path": "pages/equipment/equipment",
+      "style": {
+        "navigationBarTitleText": "识别器械"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#9aa19d",
+    "selectedColor": "#17a66b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "static/tabbar/dawn/home.png",
+        "selectedIconPath": "static/tabbar/dawn/home-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "训练",
+        "iconPath": "static/tabbar/dawn/dumbbell.png",
+        "selectedIconPath": "static/tabbar/dawn/dumbbell-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "档案",
+        "iconPath": "static/tabbar/dawn/user.png",
+        "selectedIconPath": "static/tabbar/dawn/user-active.png"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "AI 私教",
+    "navigationBarBackgroundColor": "#f5f4ef",
+    "backgroundColor": "#f5f4ef"
+  }
+}

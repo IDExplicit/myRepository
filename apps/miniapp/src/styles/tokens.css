@@ -1,0 +1,329 @@
+/* ============================================================
+ * 设计令牌（Design Tokens）
+ *
+ * 三套风格共用同一套页面结构和类名，区别只在这个文件里：
+ *   .theme-dawn      晨光：柔和浅色，轻盈亲和（默认）
+ *   .theme-night     夜训：深色，高对比，力量感
+ *   .theme-blueprint 蓝图：清爽浅色，克制、专业
+ *
+ * 单位统一用 px（按 375 宽设计）。这份样式表由 App 和设计原型（design/prototypes）共用，
+ * 页面根节点带 .app .theme-xxx，令牌就会沿着节点树继承下去。
+ * ============================================================ */
+
+.theme-dawn,
+.theme-night,
+.theme-blueprint {
+  /* 字体：中文走系统字体；数字用系统自带的 DIN 类字体（iOS 的 DIN Alternate / Windows 的 Bahnschrift） */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'HarmonyOS Sans SC',
+    'MiSans', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-num: 'DIN Alternate', 'Bahnschrift', 'SF Pro Display', -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* 字号 */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+  --fs-4xl: 44px;
+
+  /* 间距 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* 组件尺寸 */
+  --bar-h: 44px; /* 输入栏、按钮的常规高度 */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* 底部安全区。原型里会把它覆盖成固定值，模拟 iPhone 的 Home 指示条 */
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+
+/* ------------------------------------------------------------
+ * 晨光：柔和的暖白底 + 清爽的绿，大圆角、柔和阴影、按钮是胶囊形
+ * ------------------------------------------------------------ */
+.theme-dawn {
+  color-scheme: light;
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --surface-2: #f3f2ed;
+  --surface-3: #e9e7e0;
+  --border: #eceae3;
+  --border-strong: #d6d3ca;
+  --divider: #eeede7;
+
+  --text: #1b1f1d;
+  --text-2: #5c6461;
+  --text-3: #9aa19d;
+  --text-disabled: #c4c8c5;
+
+  --accent: #17a66b;
+  --accent-ink: #ffffff;
+  --accent-press: #128f5b;
+  --accent-soft: #dff3e9;
+  --accent-soft-ink: #0f7d50;
+
+  --accent-2: #f2793b;
+  --accent-2-soft: #fdebe0;
+  --accent-2-ink: #c2571c;
+
+  --info: #3b8fe0;
+  --info-soft: #e6f0fb;
+  --info-ink: #2268ab;
+
+  --success: #17a66b;
+  --success-soft: #dff3e9;
+  --success-ink: #0f7d50;
+
+  --warn: #c77e0b;
+  --warn-soft: #fdf1d6;
+  --warn-ink: #85550a;
+  --warn-border: #f1daa6;
+
+  --danger: #e0453b;
+  --danger-soft: #fbe7e4;
+  --danger-ink: #a92f27;
+  --danger-border: #f3c7c2;
+
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --radius-btn: 999px;
+  --radius-chip: 999px;
+  --radius-input: 14px;
+  --radius-tag: 8px;
+
+  --gutter: 20px;
+  --card-pad: 16px;
+  --card-bg: #ffffff;
+  --card-border: none;
+  --card-shadow: 0 1px 2px rgba(27, 31, 29, 0.04), 0 10px 30px rgba(27, 31, 29, 0.06);
+  --press: rgba(27, 31, 29, 0.06);
+
+  --input-bg: #f3f2ed;
+  --input-border: 1px solid transparent;
+  --input-focus-border: 1px solid var(--accent);
+  --ph: #a9afab;
+
+  --mask: rgba(27, 31, 29, 0.45);
+
+  --hero-bg: linear-gradient(150deg, #cdefdc 0%, #e6f5d8 52%, #fbf1e0 100%);
+  --hero-text: #123529;
+  --hero-text-2: #41634f;
+  --hero-accent: #0f7d50;
+
+  --heat-0: #ebe9e2;
+  --heat-1: #c2e8d3;
+  --heat-2: #6fcb9f;
+  --heat-3: #17a66b;
+
+  --fw-title: 600;
+  --fw-strong: 700;
+  --tracking-tight: -0.01em;
+}
+
+/* ------------------------------------------------------------
+ * 夜训：近黑的底 + 荧光绿，靠描边分层，数字大而重
+ * ------------------------------------------------------------ */
+.theme-night {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface: #141619;
+  --surface-2: #1b1e23;
+  --surface-3: #252930;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --divider: rgba(255, 255, 255, 0.08);
+
+  --text: #f3f4f6;
+  --text-2: #a6acb5;
+  --text-3: #6f7681;
+  --text-disabled: #4a4f58;
+
+  --accent: #c6f432;
+  --accent-ink: #0b0c0e;
+  --accent-press: #b2df22;
+  --accent-soft: rgba(198, 244, 50, 0.13);
+  --accent-soft-ink: #d4f963;
+
+  --accent-2: #57d3f2;
+  --accent-2-soft: rgba(87, 211, 242, 0.13);
+  --accent-2-ink: #8ce3f7;
+
+  --info: #57d3f2;
+  --info-soft: rgba(87, 211, 242, 0.13);
+  --info-ink: #8ce3f7;
+
+  --success: #3fe0a0;
+  --success-soft: rgba(63, 224, 160, 0.13);
+  --success-ink: #6feab6;
+
+  --warn: #ffb224;
+  --warn-soft: rgba(255, 178, 36, 0.13);
+  --warn-ink: #ffc961;
+  --warn-border: rgba(255, 178, 36, 0.32);
+
+  --danger: #ff5a5f;
+  --danger-soft: rgba(255, 90, 95, 0.13);
+  --danger-ink: #ff8d91;
+  --danger-border: rgba(255, 90, 95, 0.32);
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --radius-btn: 10px;
+  --radius-chip: 8px;
+  --radius-input: 10px;
+  --radius-tag: 6px;
+
+  --gutter: 16px;
+  --card-pad: 16px;
+  --card-bg: #141619;
+  --card-border: 1px solid rgba(255, 255, 255, 0.07);
+  --card-shadow: none;
+  --press: rgba(255, 255, 255, 0.07);
+
+  --input-bg: #1b1e23;
+  --input-border: 1px solid transparent;
+  --input-focus-border: 1px solid var(--accent);
+  --ph: #5d636d;
+
+  --mask: rgba(0, 0, 0, 0.7);
+
+  --hero-bg: linear-gradient(135deg, #2a380d 0%, #161a16 55%, #101214 100%);
+  --hero-text: #ffffff;
+  --hero-text-2: #b5c58c;
+  --hero-accent: #c6f432;
+
+  --heat-0: rgba(255, 255, 255, 0.07);
+  --heat-1: rgba(198, 244, 50, 0.32);
+  --heat-2: rgba(198, 244, 50, 0.62);
+  --heat-3: #c6f432;
+
+  --fw-title: 700;
+  --fw-strong: 800;
+  --tracking-tight: -0.02em;
+}
+
+/* ------------------------------------------------------------
+ * 蓝图：冷调纸白 + 钴蓝，小圆角、细描边，信息排得紧凑
+ * ------------------------------------------------------------ */
+.theme-blueprint {
+  color-scheme: light;
+  --bg: #f2f5f9;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --surface-3: #e8edf4;
+  --border: #e1e7ef;
+  --border-strong: #c8d2df;
+  --divider: #e9eef5;
+
+  --text: #0e1a2b;
+  --text-2: #48596e;
+  --text-3: #8393a7;
+  --text-disabled: #b9c3d0;
+
+  --accent: #1f56e8;
+  --accent-ink: #ffffff;
+  --accent-press: #1947c6;
+  --accent-soft: #e7eefd;
+  --accent-soft-ink: #1942b4;
+
+  --accent-2: #f2642e;
+  --accent-2-soft: #fdeae2;
+  --accent-2-ink: #b4471a;
+
+  --info: #1f56e8;
+  --info-soft: #e7eefd;
+  --info-ink: #1942b4;
+
+  --success: #128f62;
+  --success-soft: #e0f4ec;
+  --success-ink: #0c6b49;
+
+  --warn: #b8740a;
+  --warn-soft: #fff3dc;
+  --warn-ink: #7a4c02;
+  --warn-border: #efd8a5;
+
+  --danger: #d43030;
+  --danger-soft: #fbeaea;
+  --danger-ink: #9c2020;
+  --danger-border: #efc5c5;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
+  --radius-btn: 8px;
+  --radius-chip: 6px;
+  --radius-input: 6px;
+  --radius-tag: 4px;
+
+  --gutter: 16px;
+  --card-pad: 16px;
+  --card-bg: #ffffff;
+  --card-border: 1px solid #e1e7ef;
+  --card-shadow: 0 1px 2px rgba(14, 26, 43, 0.04);
+  --press: rgba(14, 26, 43, 0.06);
+
+  --input-bg: #f6f8fb;
+  --input-border: 1px solid #e1e7ef;
+  --input-focus-border: 1px solid var(--accent);
+  --ph: #9fadc0;
+
+  --mask: rgba(14, 26, 43, 0.45);
+
+  --hero-bg: linear-gradient(135deg, #e4ecfd 0%, #f4f7ff 100%);
+  --hero-text: #0e1a2b;
+  --hero-text-2: #48596e;
+  --hero-accent: #1f56e8;
+
+  --heat-0: #e8edf4;
+  --heat-1: #b8caf7;
+  --heat-2: #6e93f1;
+  --heat-3: #1f56e8;
+
+  --fw-title: 600;
+  --fw-strong: 700;
+  --tracking-tight: -0.01em;
+}
+
+/* ------------------------------------------------------------
+ * 各风格的「味道」：只靠令牌表达不了的一点点装饰，放在这里，都是可选的
+ * ------------------------------------------------------------ */
+
+/* 夜训：主按钮带一圈荧光，记录入口是深色渐变 */
+.theme-night .btn-primary {
+  box-shadow: 0 8px 24px rgba(198, 244, 50, 0.22);
+}
+.theme-night .hero-card {
+  border: 1px solid rgba(198, 244, 50, 0.22);
+}
+
+/* 蓝图：区块标题前面一短竖线，数据表用更细的线 */
+.theme-blueprint .section-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+  vertical-align: -2px;
+}
