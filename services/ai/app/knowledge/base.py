@@ -15,7 +15,7 @@ from typing import Any
 from app.context.schema import UserContextSnapshot
 from app.core.log import get_logger
 from app.core.safety import PAIN_RE
-from app.schemas.common import MatchInfo, MatchStatus
+from app.schemas.common import CandidateRef, MatchInfo, MatchStatus
 
 log = get_logger(__name__)
 
@@ -182,8 +182,13 @@ class _NameMatcher:
 
     @staticmethod
     def _ambiguous(shown: str, score: float, entries: list[dict[str, Any]]) -> MatchInfo:
-        names = list(dict.fromkeys(entry["name"] for entry in entries))
-        return MatchInfo(id=None, name=shown, status="ambiguous", score=score, candidates=names)
+        seen: set[str] = set()
+        candidates = []
+        for entry in entries:
+            if entry["id"] not in seen:
+                seen.add(entry["id"])
+                candidates.append(CandidateRef(id=entry["id"], name=entry["name"]))
+        return MatchInfo(id=None, name=shown, status="ambiguous", score=score, candidates=candidates)
 
     def _pick(self, raw: str, entries: list[dict[str, Any]]) -> dict[str, Any] | None:
         if len(entries) == 1:

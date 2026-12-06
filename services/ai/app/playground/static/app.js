@@ -523,7 +523,7 @@ function renderExerciseName(exercise) {
     : "";
   // 有歧义时把候选列出来，方便判断归一化是不是选错了
   const candidates = match.status === "ambiguous" && (match.candidates || []).length
-    ? `<div class="muted">候选：${match.candidates.map((name) => chip(name, true)).join("")}</div>`
+    ? `<div class="muted">候选：${match.candidates.map((candidate) => chip(candidate.name, true)).join("")}</div>`
     : "";
   const caution = exercise.caution ? `<div class="alert alert-warning alert-inline">${esc(exercise.caution)}</div>` : "";
   return `<div class="exercise-name"><div><strong>${esc(exercise.raw_name)}</strong> ${matchBadge(match)}</div>${renamed}${id}${muscles}${candidates}${caution}</div>`;

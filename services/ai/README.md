@@ -36,6 +36,8 @@ tests/                 离线测试
 | `AI_INTERNAL_TOKEN` | Java 调用本服务时要带的 `X-Internal-Token`，留空则不校验 |
 | `PLAYGROUND_ENABLED` | 是否挂载调试台 |
 
+`requirements.lock` 是当前依赖的精确版本（由 `pip freeze` 导出），服务器上的镜像按它安装，保证和本机一致。升级依赖后重新导出：`.venv\Scripts\pip freeze > requirements.lock`，然后删掉指向本机路径的 `-e` 那一行和 `colorama`（只在 Windows 上需要）。
+
 ## 模型路由
 
 场景按“需要什么能力”选**档位**，档位再映射到具体模型，配置在 `app/core/models.yaml`。

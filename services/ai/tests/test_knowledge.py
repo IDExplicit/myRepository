@@ -146,14 +146,14 @@ def test_shared_alias_without_clues_is_ambiguous(kb):
     assert match.status == "ambiguous"
     assert match.id is None
     assert match.name == "飞鸟"
-    assert match.candidates == ["哑铃飞鸟", "绳索飞鸟", "反向飞鸟"]
+    assert [c.name for c in match.candidates] == ["哑铃飞鸟", "绳索飞鸟", "反向飞鸟"]
 
 
 def test_shared_alias_exact_match_is_ambiguous_without_clues(kb):
     match = kb.normalize("俯身划船")
 
     assert (match.status, match.score) == ("ambiguous", 0.95)
-    assert match.candidates == ["杠铃划船", "哑铃划船"]
+    assert [(c.id, c.name) for c in match.candidates] == [("row_bb", "杠铃划船"), ("row_db", "哑铃划船")]
 
 
 def test_clues_that_match_no_candidate_do_not_force_a_pick(kb):
@@ -183,7 +183,7 @@ def test_fuzzy_is_ambiguous_when_top_two_are_close(tmp_path):
 
     assert match.status == "ambiguous"
     assert match.id is None
-    assert sorted(match.candidates) == ["哑铃侧平举", "杠铃侧平举"]
+    assert sorted(c.name for c in match.candidates) == ["哑铃侧平举", "杠铃侧平举"]
     assert match.score == pytest.approx(0.8 * 0.8)
 
 
@@ -322,7 +322,9 @@ def test_equipment_shared_alias_is_ambiguous(tmp_path):
 
     assert match.status == "ambiguous"
     assert match.id is None
-    assert sorted(match.candidates) == ["坐姿划船机", "水阻划船机"]
+    assert sorted(c.name for c in match.candidates) == ["坐姿划船机", "水阻划船机"]
+    # 器械匹配没有「选了它之后该入库的」部位和伤病提醒：候选的这两项留空
+    assert all(c.muscles == [] and c.caution is None for c in match.candidates)
 
 
 def test_equipment_catalog_text_lists_name_and_aliases(equipment_kb):

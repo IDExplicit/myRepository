@@ -9,6 +9,19 @@ from pydantic import BaseModel, Field
 MatchStatus = Literal["exact", "alias", "fuzzy", "ambiguous", "unknown"]
 
 
+class CandidateRef(BaseModel):
+    """有歧义时的候选动作。带上 ID，用户选中后业务后端就能直接入库。
+
+    muscles 和 caution 是「选了它之后该入库的值」：动作匹配时由场景层按动作库和用户档案填好
+    （器械匹配没有这两项，muscles 留空）。这样用户选中候选后前端直接取用，不用再问 AI 服务一次。
+    """
+
+    id: str
+    name: str
+    muscles: list[str] = Field(default_factory=list)
+    caution: str | None = None
+
+
 class MatchInfo(BaseModel):
     """知识库匹配结果。ambiguous 时 candidates 给出候选，前端应让用户选择。"""
 
@@ -16,7 +29,7 @@ class MatchInfo(BaseModel):
     name: str
     status: MatchStatus
     score: float = Field(0, ge=0, le=1)
-    candidates: list[str] = []
+    candidates: list[CandidateRef] = []
 
 
 class CallInfo(BaseModel):

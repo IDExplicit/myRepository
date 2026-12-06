@@ -6,6 +6,7 @@ import re
 
 from app.context.schema import UserContextSnapshot
 from app.knowledge.base import ExerciseKB
+from app.schemas.common import CandidateRef, MatchInfo
 from app.schemas.extraction import (
     ExerciseItem,
     ExtractedLog,
@@ -28,7 +29,18 @@ _RELATIVE_DAYS = {
 }
 # 长的在前，保证“大前天”不会被“前天”抢先匹配
 _RELATIVE_RE = re.compile("|".join(sorted(_RELATIVE_DAYS, key=len, reverse=True)))
-_WEEKDAY_RE = re.compile(r"(上上|上|这|本)?(?:周|星期|礼拜)([一二三四五六日天])")
+_WEEKDAY_RE = re.compile(r"(上上上|上上|上|这|本)?(?:周|星期|礼拜)([一二三四五六日天])")
+# 周几前面还挂着别的修饰语时（“上个月最后一个星期五”“月初的周一”“下周三”），它说的不是最近的那个周几。
+# 这种说法确定性代码不猜：整句当作解析不出来，日期交给用户在确认卡片上选。
+# 实测：不挡的话“上个月最后一个星期五”会被悄悄解析成本周的星期五，而且没有任何提示
+_WEEKDAY_COMPOUND_BEFORE_RE = re.compile(
+    r"(?:第?[一二三四五六七八九十\d]+个|最后|倒数|末"  # 第一个周五 / 最后一个周五 / 月末
+    r"|(?:上|下|这|本)?个?月(?:初|中|底|末|前|后)?的?"  # 上个月的周五 / 月底的周五 / 三个月后的周一
+    r"|(?:去|前|明|后|今|上|下)?半?年(?:[^，。；、\s]{0,4})?的?"  # 去年的 / 年底的 / 去年冬天的 / 半年前的
+    r"|[\d一二三四五六七八九十]+年[\d一二三四五六七八九十]+月的?"  # 2025年12月的周五
+    r"|下)"  # 下周三：还没发生
+    r"\s*$"
+)
 _ISO_RE = re.compile(r"(?<!\d)(\d{4})\s*[-/.]\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})(?!\d)")
 _MONTH_DAY_RE = re.compile(r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]")
 _YEAR_MONTH_DAY_RE = re.compile(r"(?<!\d)(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]")
@@ -62,15 +74,22 @@ def _relative_date(text: str, today: dt.date) -> dt.date | None:
     return today - dt.timedelta(days=_RELATIVE_DAYS[match.group(0)])
 
 
+def _has_compound_weekday(text: str) -> bool:
+    """文本里有没有“前面挂着别的修饰语的周几”。有就当作解析不出来，后面的规则（比如时段）也不该再猜。"""
+    return any(
+        _WEEKDAY_COMPOUND_BEFORE_RE.search(text, max(0, match.start() - 12), match.start())
+        for match in _WEEKDAY_RE.finditer(text)
+    )
+
+
 def _weekday_date(text: str, today: dt.date) -> dt.date | None:
     for match in _WEEKDAY_RE.finditer(text):
         target = _WEEKDAYS[match.group(2)]
         modifier = match.group(1)
-        if modifier in ("上", "上上"):
+        if modifier and set(modifier) == {"上"}:
             # “上周X”是上一个日历周里的周X（周一起算），不是“最近的周X再往前一周”：
-            # 周四说的上周五就是 6 天前，不是 13 天前
-            weeks_back = 2 if modifier == "上上" else 1
-            return today - dt.timedelta(days=today.weekday() + 7 * weeks_back - target)
+            # 周四说的上周五就是 6 天前，不是 13 天前。叠几个“上”就往前数几周
+            return today - dt.timedelta(days=today.weekday() + 7 * len(modifier) - target)
         back = (today.weekday() - target) % 7
         if modifier and today.weekday() < target:
             # “这周三”还没到：训练不可能发生在将来，交给上层提示用户
@@ -99,6 +118,9 @@ def _find_date(phrase: str, today: dt.date, *, strict: bool) -> dt.date | None:
     """
     if found := _relative_date(phrase, today):
         return found
+    if _has_compound_weekday(phrase):
+        # “上个月最后一个星期五”解析不了。不能跳过它再去猜：句子里的“下午”会被下面的时段规则当成今天
+        return None
     if found := _weekday_date(phrase, today):
         return found
     # 年月日的两种写法分组顺序一致：年、月、日
@@ -222,6 +244,28 @@ def _process_sets(item: ExerciseItem) -> tuple[list[ProcessedSet], bool]:
     return sets, converted_any
 
 
+def _with_candidate_values(
+    match: MatchInfo, kb: ExerciseKB, context: UserContextSnapshot | None
+) -> MatchInfo:
+    """ambiguous 时给每个候选填上「选了它之后该入库的」部位和伤病提醒。
+
+    匹配在知识层（kb.normalize）完成，那一层不知道用户是谁，所以这两项由场景层按档案补。
+    不补的话，用户选中候选后这个动作没有部位，各部位训练量的统计会漏掉它，伤病提醒也丢了。
+    """
+    filled: list[CandidateRef] = []
+    for candidate in match.candidates:
+        entry = kb.get(candidate.id)
+        filled.append(
+            candidate.model_copy(
+                update={
+                    "muscles": list(entry.get("muscles") or []) if entry else [],
+                    "caution": kb.caution_for(entry, context) if entry else None,
+                }
+            )
+        )
+    return match.model_copy(update={"candidates": filled})
+
+
 def process_log(
     log: ExtractedLog,
     *,
@@ -247,6 +291,8 @@ def process_log(
     exercises: list[ProcessedExercise] = []
     for item in _merge_adjacent_duplicates(log.exercises):
         match = kb.normalize(item.raw_name)
+        if match.status == "ambiguous":
+            match = _with_candidate_values(match, kb, context)
         entry = kb.get(match.id) if match.id else None
         sets, converted = _process_sets(item)
         converted_any = converted_any or converted
@@ -254,7 +300,7 @@ def process_log(
             warnings.append(f"“{item.raw_name}”未收录，已按原话记录")
             unresolved.append(f"“{item.raw_name}”未收录，请确认动作名称")
         elif match.status == "ambiguous":
-            unresolved.append(f"“{item.raw_name}”可能是：{'、'.join(match.candidates)}，请选择")
+            unresolved.append(f"“{item.raw_name}”可能是：{'、'.join(candidate.name for candidate in match.candidates)}，请选择")
         exercises.append(
             ProcessedExercise(
                 raw_name=item.raw_name,

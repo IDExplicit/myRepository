@@ -9,8 +9,20 @@ import pytest
 from app.context.schema import UserContextSnapshot
 from app.core.mock import EXTRACTION
 from app.knowledge import ExerciseKB, get_exercise_kb
-from app.scenarios.postprocess import FAILURE_RPE, LB_WARNING, process_log, resolve_date, to_kg
-from app.schemas.extraction import ExtractedLog, ProcessedSession, TrainingLogResult
+from app.scenarios.postprocess import (
+    FAILURE_RPE,
+    LB_WARNING,
+    date_warning,
+    process_log,
+    resolve_date,
+    to_kg,
+)
+from app.schemas.extraction import (
+    ExtractedLog,
+    ProcessedExercise,
+    ProcessedSession,
+    TrainingLogResult,
+)
 
 TODAY = dt.date(2026, 12, 3)  # 周四
 
@@ -201,6 +213,39 @@ def test_last_week_weekday_is_the_previous_calendar_week():
     assert resolve_date("", "上周日", TODAY) == dt.date(2026, 11, 29)
     assert resolve_date("", "上周一", dt.date(2026, 12, 7)) == dt.date(2026, 11, 30)
     assert resolve_date("", "上上周五", TODAY) == dt.date(2026, 11, 20)
+    assert resolve_date("", "上上上周五", TODAY) == dt.date(2026, 11, 13)
+
+
+@pytest.mark.parametrize(
+    ("text", "date_text"),
+    [
+        ("上个月最后一个星期五的下午练的胸", "上个月最后一个星期五"),  # 句子里还有时段词，也不能被当成今天
+        ("前年冬天刚办完健身卡那会儿的十二月份的第一个星期五练的胸", None),
+        ("月底的周五练的背", "月底的周五"),
+        ("第三个周三练了腿", None),
+        ("去年冬天的周五", None),
+        ("半年前的周三", None),
+        ("下周三练胸", "下周三"),  # 还没发生
+    ],
+)
+def test_weekday_with_other_modifiers_is_not_guessed(text, date_text):
+    # 实测：“上个月最后一个星期五”曾被悄悄解析成本周的星期五，而且没有任何提示。
+    # 复合说法确定性代码不猜：解析不出来，日期让用户在确认卡片上选
+    assert resolve_date(text, date_text, TODAY) is None
+    if date_text:
+        assert date_warning(date_text, text, TODAY) == f"无法解析训练日期“{date_text}”"
+
+
+@pytest.mark.parametrize(
+    ("date_text", "expected"),
+    [
+        ("这周的周三", dt.date(2026, 12, 2)),
+        ("我是周三练的", dt.date(2026, 12, 2)),
+        ("周三下午练的", dt.date(2026, 12, 2)),
+    ],
+)
+def test_weekday_in_ordinary_sentences_still_resolves(date_text, expected):
+    assert resolve_date("", date_text, TODAY) == expected
 
 
 @pytest.mark.parametrize(
@@ -320,7 +365,9 @@ def test_ambiguous_exercise_needs_user_choice(kb):
     fly = result.exercises[0]
     assert fly.exercise_id is None and fly.name == "飞鸟"
     assert fly.match.status == "ambiguous"
-    assert sorted(fly.match.candidates) == ["哑铃飞鸟", "绳索飞鸟"]
+    assert sorted(c.name for c in fly.match.candidates) == ["哑铃飞鸟", "绳索飞鸟"]
+    # 候选带 ID：用户选中后业务后端直接按 ID 入库
+    assert sorted(c.id for c in fly.match.candidates) == ["cable_fly", "db_fly"]
     # 模型的 ambiguous 在前，代码补出的在后
     assert result.unresolved == ["飞鸟没写组数", "“飞鸟”可能是：哑铃飞鸟、绳索飞鸟，请选择"]
 
@@ -499,6 +546,108 @@ def test_session_and_feedback_are_passed_through(kb):
     assert result.feedback.soreness[0].area == "右肩前侧"
     assert result.exercises[0].sets[0].rpe == 7
     assert result.warnings == [] and result.unresolved == []
+
+
+# ---------- 候选带 muscles / caution ----------
+# 用户在小程序里选中候选后，入库的就是候选带的 muscles / caution。知识层只做匹配，
+# 这两项由 process_log 按动作库和用户档案补，否则选完的动作没有部位、没有伤病提醒
+
+
+def test_ambiguous_candidates_carry_muscles(kb):
+    log = make_log(("飞鸟", [set_item(10, "kg", 12)]), date_text="今天")
+
+    fly = _process(kb, log).exercises[0]
+
+    # 候选带的部位就是各自条目里的；动作本身还没有归属，部位和提醒仍是空的
+    assert sorted((c.id, c.muscles, c.caution) for c in fly.match.candidates) == [
+        ("cable_fly", ["胸"], None), ("db_fly", ["胸"], None),
+    ]
+    assert fly.muscles == [] and fly.caution is None
+
+
+@pytest.mark.parametrize(
+    ("raw", "status"),
+    [("杠铃卧推", "exact"), ("卧推", "alias"), ("杠铃深顿", "fuzzy"), ("壶铃风车", "unknown")],
+)
+def test_other_match_statuses_are_untouched(kb, raw, status, sample_context):
+    exercise = _process(kb, make_log((raw, []), date_text="今天"), context=sample_context).exercises[0]
+
+    # 只有 ambiguous 才去补候选。其余几种的 match 就是 normalize 的结果，部位和提醒照旧按命中的条目算
+    assert exercise.match == kb.normalize(raw)
+    assert (exercise.match.status, exercise.match.candidates) == (status, [])
+    entry = kb.get(exercise.exercise_id) if exercise.exercise_id else None
+    assert exercise.muscles == (list(entry["muscles"]) if entry else [])
+    assert exercise.caution == kb.caution_for(entry, sample_context)
+
+
+# ---------- 真实动作库里的歧义：「划船」----------
+# 「划船」被坐姿绳索划船、杠铃划船、哑铃划船、坐姿划船机、划船机共用，又没有器械词、部位词可以消歧，
+# 是用户真的会碰到的歧义。动作库还在扩充，这里不断言候选有哪些，只断言每个候选带的值是对的
+
+
+def _rowing_exercise(context: UserContextSnapshot | None) -> ProcessedExercise:
+    log = make_log(("划船", [set_item(50, "kg", 10)]), date_text="今天")
+    return process_log(log, today=TODAY, context=context, kb=get_exercise_kb()).exercises[0]
+
+
+def _injury_context(area: str, description: str) -> UserContextSnapshot:
+    return UserContextSnapshot.model_validate(
+        {"injuries": [{"area": area, "description": description, "status": "history"}]}
+    )
+
+
+@pytest.mark.parametrize(
+    "context", [None, UserContextSnapshot(nickname="小明")], ids=["no-context", "context-without-injuries"]
+)
+def test_live_rowing_candidates_carry_muscles_and_no_caution_without_hit(context):
+    kb = get_exercise_kb()
+    row = _rowing_exercise(context)
+    match = row.match
+
+    assert (match.status, match.id) == ("ambiguous", None)
+    assert row.exercise_id is None and row.muscles == [] and row.caution is None
+    # 候选还是 normalize 给出的那些（顺序、id、name 都没动），只是多了部位和提醒
+    raw = kb.normalize("划船")
+    assert match.score == raw.score
+    assert [(c.id, c.name) for c in match.candidates] == [(c.id, c.name) for c in raw.candidates]
+    assert len(match.candidates) >= 2
+    for candidate in match.candidates:
+        assert candidate.muscles == kb.get(candidate.id)["muscles"]
+        # 没有档案、或者档案里没有伤病：都不给提醒
+        assert candidate.caution is None
+
+
+@pytest.mark.parametrize(
+    ("area", "description"),
+    [("腰", "腰椎间盘突出（腰突）"), ("右肩", "肩袖损伤")],
+    ids=["lower-back", "rotator-cuff"],
+)
+def test_live_rowing_candidate_values_equal_a_direct_match(area, description):
+    kb = get_exercise_kb()
+    context = _injury_context(area, description)
+
+    # 候选带的提醒就是拿它的条目直接问 caution_for 的结果：选了它，等于当时就匹配到了它
+    for candidate in _rowing_exercise(context).match.candidates:
+        entry = kb.get(candidate.id)
+        assert candidate.caution == kb.caution_for(entry, context)
+
+        direct = process_log(
+            make_log((entry["name"], []), date_text="今天"), today=TODAY, context=context, kb=kb
+        ).exercises[0]
+        assert direct.exercise_id == candidate.id
+        assert (direct.muscles, direct.caution) == (candidate.muscles, candidate.caution)
+
+
+def test_live_rowing_candidates_each_get_their_own_caution():
+    # 现在的数据里，杠铃划船 / 哑铃划船 / 划船机的 avoid_if 提到腰突，有提醒；坐姿绳索划船 / 坐姿划船机没有。
+    # 两类都得有，才说明提醒是按候选各自算的，不是整个动作共用一句
+    kb = get_exercise_kb()
+    candidates = _rowing_exercise(_injury_context("腰", "腰椎间盘突出（腰突）")).match.candidates
+
+    with_caution = [c for c in candidates if c.caution]
+    assert with_caution and len(with_caution) < len(candidates)
+    for candidate in with_caution:
+        assert kb.get(candidate.id)["name"] in candidate.caution
 
 
 # ---------- MockClient 的固定输出 ----------
