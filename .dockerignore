@@ -1,0 +1,14 @@
+# 构建镜像时不需要带进构建上下文的东西（构建上下文是仓库根目录）
+.git
+**/.venv
+**/node_modules
+**/target
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.egg-info
+data
+infra/.env
+services/ai/.env
+apps/miniapp/.env.local

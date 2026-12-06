@@ -1,0 +1,130 @@
+# 服务器上的全部组件：MySQL、Redis、AI 服务、业务后端、nginx（托管 H5 并转发 /api）。
+# 在仓库根目录执行：
+#   docker compose --env-file infra/.env -f infra/compose/server.yml up -d --build
+# 密钥全部来自 infra/.env（不进仓库），用 ${变量名:?提示} 保证漏填时直接报错，而不是带着空值启动。
+
+name: ai-fit-coach
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ai_fit_coach
+      MYSQL_USER: ai_fit_coach
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请在 infra/.env 里设置 MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请在 infra/.env 里设置 MYSQL_ROOT_PASSWORD}
+      TZ: Asia/Shanghai
+    # 库和连接都用 utf8mb4，中文和 emoji 才不会出问题
+    command: >-
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      # 从自己电脑上直接连数据库看数据（Navicat 这类工具）。虚拟机用的是 VMware 的 NAT 网络，
+      # 这个端口只有这台主机能访问到：局域网里的其他设备、手机都连不到（NAT 只把 80 端口转发到了主机）。
+      # 如果以后虚拟机改成了桥接网络、或者把 3306 也做了端口转发，要改回 "127.0.0.1:3306:3306" 并走 SSH 隧道
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    environment:
+      TZ: Asia/Shanghai
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?请在 infra/.env 里设置 REDIS_PASSWORD}
+    # 目前只存登录的刷新令牌（refreshToken → 用户 ID）。开了 AOF 持久化，容器重建后用户不用重新登录。
+    # 密码由 shell 从容器自己的环境变量里取，不写在这份文件里（$$ 是 compose 里的转义，到了容器里是 $）
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    volumes:
+      - redis_data:/data
+    # 只在容器内网暴露，不发布到宿主机：业务后端连 redis:6379
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  ai:
+    build:
+      context: ../..
+      dockerfile: infra/docker/ai.Dockerfile
+    environment:
+      ZHIPU_API_KEY: ${ZHIPU_API_KEY:?请在 infra/.env 里设置 ZHIPU_API_KEY}
+      ZHIPU_BASE_URL: ${ZHIPU_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?请在 infra/.env 里设置 AI_INTERNAL_TOKEN}
+      LLM_PROVIDER: openai_compat
+      # 调试台只在开发环境开启
+      PLAYGROUND_ENABLED: "false"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      TZ: Asia/Shanghai
+    volumes:
+      # 调用日志（calls.db）和评测结果都在这里，重建容器不丢
+      - ai_data:/app/data
+    # 只在容器内网暴露，不发布到宿主机
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: infra/docker/backend.Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      # 内网连接不带 TLS；allowPublicKeyRetrieval 是 MySQL 8 默认认证方式在非加密连接上需要的
+      DB_URL: jdbc:mysql://mysql:3306/ai_fit_coach?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: ai_fit_coach
+      DB_PASSWORD: ${MYSQL_PASSWORD:?请在 infra/.env 里设置 MYSQL_PASSWORD}
+      AI_BASE_URL: http://ai:8000
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:?请在 infra/.env 里设置 AI_INTERNAL_TOKEN}
+      # 登录鉴权：accessToken 是用这个密钥签名的 JWT（至少 32 个字符），refreshToken 存在 Redis 里
+      JWT_SECRET: ${JWT_SECRET:?请在 infra/.env 里设置 JWT_SECRET}
+      APP_REFRESH_TOKEN_STORE: ${APP_REFRESH_TOKEN_STORE:-redis}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?请在 infra/.env 里设置 REDIS_PASSWORD}
+      WX_APPID: ${WX_APPID:-}
+      WX_SECRET: ${WX_SECRET:-}
+      # 开发者登录默认关闭：它不需要密码，局域网里任何人都能用它登录。H5 网页版在拿到小程序
+      # AppID 之前只能靠它登录，所以留了开关（infra/.env 里的 APP_DEV_LOGIN_ENABLED），不用时保持关闭。
+      APP_DEV_LOGIN_ENABLED: ${APP_DEV_LOGIN_ENABLED:-false}
+      TZ: Asia/Shanghai
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+    volumes:
+      # 用户上传的器械照片等文件数据
+      - backend_data:/app/data
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+    ports:
+      # 宿主机端口可用 HTTP_PORT 改；VMware NAT 的端口转发指向它
+      - "${HTTP_PORT:-80}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  redis_data:
+  ai_data:
+  backend_data:
